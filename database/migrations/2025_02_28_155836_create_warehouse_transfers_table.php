@@ -18,8 +18,8 @@ return new class extends Migration
             $table->unsignedBigInteger('to_warehouse_id');   // المخزن المستلم
 
             // ✅ الأعمدة الجديدة
-            $table->unsignedBigInteger('from_project_unit_id')->nullable()->after('from_warehouse_id');
-            $table->unsignedBigInteger('to_project_unit_id')->nullable()->after('to_warehouse_id');
+            $table->unsignedBigInteger('from_project_unit_id')->nullable();
+            $table->unsignedBigInteger('to_project_unit_id')->nullable();
 
             $table->date('transfer_date');
             $table->unsignedBigInteger('created_by')->nullable();
