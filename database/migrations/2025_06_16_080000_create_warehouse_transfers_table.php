@@ -24,7 +24,7 @@ return new class extends Migration
             $table->date('transfer_date');
             $table->unsignedBigInteger('created_by')->nullable();
             $table->string('invoice_number')->unique();
-            $table->enum('status', ['pending', 'in_transit', 'completed'])->default('pending'); 
+            $table->enum('status', ['pending', 'in_transit', 'completed'])->default('pending');
             $table->string('driver_id')->nullable();
             $table->string('driver_name')->nullable();
             $table->string('driver_num')->nullable();
