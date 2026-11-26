@@ -1,0 +1,23 @@
+{
+  "resources/css/app.css": {
+    "file": "assets/app-Caitg1ch.css",
+    "src": "resources/css/app.css",
+    "isEntry": true
+  },
+  "resources/css/ltr.css": {
+    "file": "assets/ltr-Dmv1wy2k.css",
+    "src": "resources/css/ltr.css",
+    "isEntry": true
+  },
+  "resources/css/rtl.css": {
+    "file": "assets/rtl-BuOgBhkF.css",
+    "src": "resources/css/rtl.css",
+    "isEntry": true
+  },
+  "resources/js/app.js": {
+    "file": "assets/app-Bje0y3Yg.js",
+    "name": "app",
+    "src": "resources/js/app.js",
+    "isEntry": true
+  }
+}

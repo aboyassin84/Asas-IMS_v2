@@ -1,0 +1,1137 @@
+<!-- السايدبار -->
+<nav class="sidebar collapsed no-print" id="sidebar">
+    <!-- اللوجو -->
+    <a class="sidebar-brand" href="{{ route('dashboard') }}">
+        <span class="brand-logo-wrap">
+            <img src="{{ asset('/img/color_logoo.jpg') }}" alt="Logo">
+        </span>
+        <span class="ms-2 fw-bold sidebar-text brand-name brand-name-animated">{{ config('app.company_name') }}</span>
+    </a>
+
+    <!-- قوائم التنقل -->
+    <ul class="sidebar-nav">
+        @can('warehouse_transfers.view')
+        @if ($pendingTransfersCount > 0.0 || $inTransitTransfersCount > 0.0)
+            <li class="nav-item dropdown">
+                <a class="nav-link dropdown-toggle click-only-dropdown text-white d-flex justify-content-between align-items-center"
+                    href="#" id="transfersDropdown" role="button" aria-expanded="false">
+                    <div class="d-flex align-items-center">
+                        <span class="bell-alert me-2 nav-ico ico-alert">🔔</span>
+                        <span class="sidebar-text">تنبيهات التحويلات</span>
+                    </div>
+                    <span class="badge bg-danger rounded-pill">
+                        {{ $pendingTransfersCount + $inTransitTransfersCount }}
+                    </span>
+                </a>
+                <ul class="dropdown-menu" aria-labelledby="transfersDropdown">
+                    @if ($pendingTransfersCount > 0.0)
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center"
+                                href="{{ route('warehouse_transfers.Transfers') }}">
+                                <span class="badge bg-warning text-dark me-2">{{ $pendingTransfersCount }}</span>
+                                <i class="fas fa-clock me-2 nav-ico ico-clock"></i> إذن تحويل معلق
+                            </a>
+                        </li>
+                    @endif
+                    @if ($inTransitTransfersCount > 0.0)
+                        <li>
+                            <a class="dropdown-item d-flex align-items-center"
+                                href="{{ route('warehouse_transfers.Transfers') }}">
+                                <span class="badge bg-info text-dark me-2">{{ $inTransitTransfersCount }}</span>
+                                <i class="fas fa-truck me-2 nav-ico ico-truck"></i> إذن تحويل في الطريق
+                            </a>
+                        </li>
+                    @endif
+                </ul>
+            </li>
+        @endif
+        @endcan
+
+        @can('purchase_requests.view')
+        <li class="nav-item">
+    <a class="nav-link" href="{{ route('purchase_requests.index') }}">
+        <i class="fas fa-file-signature me-2 nav-ico ico-request"></i>
+        <span class="sidebar-text">إدارة طلب المواد</span>
+    </a>
+</li>
+        @endcan
+
+        @can('goods_receipts.view')
+        <!-- أذون الإستلامات -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="receiptsDropdown" role="button"
+                aria-expanded="false">
+                <i class="fas fa-clipboard-check me-2 nav-ico ico-in"></i>
+                <span class="sidebar-text">أذون الإستلامات</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="receiptsDropdown">
+                @can('goods_receipts.create')
+                <li>
+                    <a class="dropdown-item" href="{{ route('goods-receipts.index') }}">
+                        <i class="fas fa-plus-circle me-2 nav-ico ico-add"></i> إضافة أذن إستلام خامات
+                    </a>
+                </li>
+                @endcan
+                @can('goods_receipts.view')
+                <li>
+                    <a class="dropdown-item" href="{{ route('goods-receipts.list') }}">
+                        <i class="fas fa-list-alt me-2 nav-ico ico-list"></i> قائمة أذون الإستلام
+                    </a>
+                </li>
+                @endcan
+            </ul>
+        </li>
+        @endcanany
+      
+        @canany(['project_dispatches.view', 'dispatch_returns.view'])
+        <!-- أذون الصرف -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="dispatchDropdown" role="button"
+                aria-expanded="false">
+                <i class="fas fa-dolly me-2 nav-ico ico-out"></i>
+                <span class="sidebar-text">أذون الصرف</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="dispatchDropdown">
+                @can('project_dispatches.view')
+                <li>
+                    <a class="dropdown-item" href="{{ route('project-dispatches.index') }}">
+                        <i class="fas fa-file-invoice me-2 nav-ico ico-out"></i> أذن صرف خامات
+                    </a>
+                </li>
+                @endcan
+                @can('dispatch_returns.view')
+                <li>
+                    <a class="dropdown-item" href="{{ route('project-dispatch-returns.index') }}">
+                        <i class="fas fa-undo-alt me-2 nav-ico ico-return"></i> مرتجع صرف خامات
+                    </a>
+                </li>
+                @endcan
+            </ul>
+        </li>
+        @endcanany
+
+        @canany(['project_stock_reports.view', 'purchase_dispatch_report.view', 'unit_transfers.view'])
+        <!-- تقارير توزيع الأصناف -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="distributionDropdown" role="button"
+                aria-expanded="false">
+                <i class="fas fa-chart-pie me-2 nav-ico ico-report"></i>
+                <span class="sidebar-text">التقارير</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="distributionDropdown">
+                @can('project_stock_reports.view')
+                <li>    <a class="nav-link text-center" href="{{ route('project-stocks-reports.matrix') }}">
+                        <div><i class="fas fa-th-large me-2 nav-ico ico-report"></i> 
+                            <span class="d-block">التقرير الشامل</span>
+                            <small style="font-size: 0.75rem;">مصفوفة الأصناف والوحدات</small>
+                        </div>
+                    </a>
+                </li>
+                @endcan
+                @can('purchase_dispatch_report.view')
+                 <li><a class="dropdown-item" href="{{ route('stock_movements_report.index') }}">
+                    <i class="fas fa-chart-line me-2 nav-ico ico-report"></i> تقرير عام
+                </a></li>
+                @endcan
+                @can('project_stock_reports.view')
+                <li>
+                    <a class="nav-link" href="{{ route('project-stocks-reports.product-movement') }}">
+                        <i class="fas fa-exchange-alt me-2 nav-ico ico-move"></i> حركة صنف
+                    </a>
+                </li>
+                @endcan
+                @can('project_stock_reports.view')
+                <li>
+                    <a class="nav-link" href="{{ route('reports.simple-net-transfers') }}">
+                        <i class="fas fa-arrows-alt-h me-2 nav-ico ico-move"></i> التحويلات النشطة
+                    </a>
+                </li>
+                @endcan
+                @can('unit_transfers.view')
+                <li>
+                    <a class="nav-link" href="{{ route('project-unit-transfers.index') }}">
+                        <i class="fas fa-random me-2 nav-ico ico-move"></i> تحويل بين الوحدات
+                    </a>
+                </li>
+                @endcan
+                @can('project_stock_reports.view')
+                <li>
+                    <a class="nav-link" href="{{ route('project-stocks-reports.unit-stocks') }}">
+                        <i class="fas fa-chart-bar me-2 nav-ico ico-report"></i> توزيعات المخزون
+                    </a>
+                </li>
+                @endcan
+                @can('project_stock_reports.view')
+                <li>
+                    <a class="nav-link" href="{{ route('project-stocks-reports.index') }}">
+                        <i class="fas fa-boxes me-2 nav-ico ico-wh"></i> تقرير توزيعات الأصناف
+                    </a>
+                </li>
+                @endcan
+                @can('project_stock_reports.view')
+                <li>
+                    <a class="nav-link" href="{{ route('project-stocks-reports.compare.stocks') }}">
+                        <i class="fas fa-balance-scale me-2 nav-ico ico-balance"></i> مقارنة أرصدة المخازن مع الوحدات
+                    </a>
+                </li>
+                @endcan
+            </ul>
+        </li>
+        @endcanany
+        @can('movements_report.view')
+         <li class="nav-item">
+    <a class="nav-link" href="{{ route('stock_movements_report_print.index') }}">
+        <i class="fas fa-clipboard-list me-2 nav-ico ico-report"></i>
+        <span class="sidebar-text">تقرير بالحركات المخزنية</span>
+    </a>
+</li>
+@endcan
+        
+
+              @canany(['custodies.view', 'custody_movements.view', 'custody_statement.view', 'custody_holders.view'])
+              <!-- الإدارة -->
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="managementDropdown" role="button"
+        aria-expanded="false">
+        <i class="fas fa-hand-holding-heart me-2 nav-ico ico-custody"></i>
+        <span class="sidebar-text">إدارة العهد</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="managementDropdown">
+        
+        <!-- العهد -->
+        @can('custodies.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('custodies.index') }}">
+                <i class="fas fa-hand-holding-heart me-2 nav-ico ico-custody"></i> سجل العهد
+            </a>
+        </li>
+        <li>
+            <a class="dropdown-item" href="{{ route('custodies.create') }}">
+                <i class="fas fa-plus me-2 nav-ico ico-custody"></i> إصدار عهدة
+            </a>
+        </li>
+        @endcan
+        @can('custody_movements.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('custody_returns.index') }}">
+                <i class="fas fa-undo-alt me-2 nav-ico ico-return"></i> حركات العهد
+            </a>
+        </li>
+        @endcan
+        @can('custody_statement.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('custodies.statement_page') }}">
+                <i class="fas fa-file-alt me-2 nav-ico ico-doc"></i> كشف حساب العهد
+            </a>
+        </li>
+        @endcan
+        @can('custody_holders.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('custodies.holders_report') }}">
+                <i class="fas fa-users me-2 nav-ico ico-people"></i> تقرير حاملي العهد
+            </a>
+        </li>
+        @endcan
+        
+        <li><hr class="dropdown-divider"></li>
+        
+        <!--<li>-->
+        <!--    <a class="dropdown-item" href="#">-->
+        <!--        <i class="fas fa-file-signature me-2"></i> قائمة أذونات وطلبات الصرف-->
+        <!--    </a>-->
+        <!--</li>-->
+        
+    </ul>
+</li>
+@endcanany
+
+        <!-- التقارير -->
+        <!--<li class="nav-item dropdown">-->
+        <!--    <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="reportsDropdown" role="button"-->
+        <!--        aria-expanded="false">-->
+        <!--        <i class="fas fa-chart-bar me-2"></i>-->
+        <!--        <span class="sidebar-text">التقارير</span>-->
+        <!--    </a>-->
+        <!--    <ul class="dropdown-menu" aria-labelledby="reportsDropdown">-->
+                
+        <!--        <li><a class="dropdown-item" href="{{ route('reports.purchase_dispatch') }}">-->
+        <!--            <i class="fas fa-chart-area me-2"></i> التقرير العام لحركة الأصناف-->
+        <!--        </a></li>-->
+                <!--<li><a class="dropdown-item" href="#">-->
+                <!--    <i class="fas fa-file-alt me-2"></i> تقارير حركة أذونات الصرف-->
+                <!--</a></li>-->
+                <!--<li><a class="dropdown-item" href="#">-->
+                <!--    <i class="fas fa-calculator me-2"></i> تقارير حركة تكلفة الصنف-->
+                <!--</a></li>-->
+                <!--<li><a class="dropdown-item" href="#">-->
+                <!--    <i class="fas fa-truck me-2"></i> تقرير مشتريات بالمورد-->
+                <!--</a></li>-->
+
+                <!--@can('منظومة')-->
+                <!--    <li><a class="dropdown-item" href="#">-->
+                <!--        <i class="fas fa-chart-bar me-2"></i> تقارير حركة الشراء-->
+                <!--    </a></li>-->
+                <!--@endcan-->
+        <!--        <li><a class="dropdown-item" href="{{ route('stock_alerts') }}">-->
+        <!--            <i class="fas fa-exclamation-triangle me-2"></i> تنبيهات المخزون-->
+        <!--        </a></li>-->
+                <!--@can('منظومة')-->
+                <!--    <li><a class="dropdown-item" href="#">-->
+                <!--        <i class="fas fa-coins me-2"></i> تقارير الأرباح-->
+                <!--    </a></li>-->
+                <!--    <li><a class="dropdown-item" href="#">-->
+                <!--        <i class="fas fa-handshake me-2"></i> العملاء والموردين-->
+                <!--    </a></li>-->
+                <!--@endcan-->
+        <!--        <li><a class="dropdown-item" href="{{ route('stock_report') }}">-->
+        <!--            <i class="fas fa-warehouse me-2"></i> أرصدة المخازن-->
+        <!--        </a></li>-->
+        <!--        
+        <!--    </ul>-->
+        <!--</li>-->
+
+        @canany(['product_stocks.view', 'transfer_requests.view', 'warehouse_transfers.view', 'stock_movements.view', 'dormant_products.view', 'project_requirements.view'])
+        <!-- المخازن -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="warehouseDropdown"
+                role="button" aria-expanded="false">
+                <i class="fas fa-warehouse me-2 nav-ico ico-wh"></i>
+                <span class="sidebar-text">المخازن</span> 
+                @if ($pendingTransferRequests > 0.0)
+                    <span class="badge bg-danger">{{ $pendingTransferRequests }}</span>  
+                @endif
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="warehouseDropdown">
+                @can('product_stocks.view')
+                <li><a class="dropdown-item" href="{{ route('products_stock.index') }}"> 
+                    <i class="fas fa-box-open me-2 nav-ico ico-wh"></i> رصيد المخازن
+                </a></li>
+                @endcan
+
+                @can('transfer_requests.view')
+                <li>
+                    <a class="dropdown-item d-flex justify-content-between align-items-center"
+                        href="{{ route('transfer-requests.index') }}">
+                        <div>
+                            <i class="fas fa-exchange-alt me-2 nav-ico ico-move"></i>
+                            طلبات التحويل
+                        </div>
+                        @if ($pendingTransferRequests > 0.0)
+                            <span class="badge bg-warning">{{ $pendingTransferRequests }}</span>
+                        @endif
+                    </a>
+                </li>
+                @endcan
+
+                @can('warehouse_transfers.view')
+                <li><a class="dropdown-item" href="{{ route('warehouse_transfers.index') }}">
+                    <i class="fas fa-truck-loading me-2 nav-ico ico-truck"></i> التحويل بين المخازن
+                </a></li>
+                @endcan
+                @can('stock_movements.view')
+                <li><a class="dropdown-item" href="{{ route('stock_movements.index') }}">
+                    <i class="fas fa-history me-2 nav-ico ico-list"></i> الحركات المخزنية
+                </a></li>
+                @endcan
+                @can('dormant_products.view')
+                <li><a class="dropdown-item" href="{{ route('dormant_products.report') }}">
+                    <i class="fas fa-box-archive me-2 nav-ico ico-dormant"></i> إدارة الرواكد
+               </a></li>
+               @endcan
+                @can('project_requirements.view')
+                <li><a class="dropdown-item" href="{{ route('project_requirements.index') }}">
+                    <i class="fas fa-clipboard-list me-2 nav-ico ico-doc"></i> إدارة متطلبات المشروع
+                </a></li>
+                @endcan
+            </ul>
+        </li>
+        @endcanany
+
+                @canany(['products.view', 'categories.view', 'suppliers.view', 'warehouses.view', 'project_units.view'])
+                <!-- الإعدادات -->
+                <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="settingsDropdown"
+                role="button" aria-expanded="false">
+                <i class="fas fa-cogs me-2 nav-ico ico-set"></i>
+                <span class="sidebar-text">الإعدادات</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="settingsDropdown">
+                @can('products.view')
+                <li><a class="dropdown-item" href="{{ route('products.index') }}">
+                    <i class="fas fa-cube me-2 nav-ico ico-add"></i> إضافة الأصناف
+                </a></li>
+                @endcan
+                @can('categories.view')
+                <li><a class="dropdown-item" href="{{ route('categories.index') }}">
+                    <i class="fas fa-sitemap me-2 nav-ico ico-set"></i> إضافة الفئات
+                </a></li>
+                @endcan
+                @can('suppliers.view')
+                <li><a class="dropdown-item" href="{{ route('suppliers.index') }}">
+                    <i class="fas fa-truck me-2 nav-ico ico-truck"></i> إضافة الموردين
+                </a></li>
+                @endcan
+                @can('warehouses.view')
+                <li><a class="dropdown-item" href="{{ route('warehouses.index') }}">
+                    <i class="fas fa-warehouse me-2 nav-ico ico-wh"></i> إضافة المخازن
+                </a></li>
+                @endcan
+                <!--<li><a class="dropdown-item" href="{{ route('composite_products.index') }}">-->
+                <!--    <i class="fas fa-puzzle-piece me-2"></i> الأصناف المجمعة-->
+                <!--</a></li>-->
+            </ul>
+        </li>
+        @endcanany
+
+        @canany(['price_compare.view', 'product_invoices.view', 'price_changes.view'])
+        <!-- تقارير المراجعة -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="auditReportsDropdown" role="button"
+                aria-expanded="false">
+                <i class="fas fa-search-dollar me-2 nav-ico ico-audit"></i>
+                <span class="sidebar-text">تقارير المراجعة</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="auditReportsDropdown">
+                @can('price_compare.view')
+                 <li><a class="dropdown-item" href="{{ route('products.price.report') }}">
+                    <i class="fas fa-chart-line me-2 nav-ico ico-price"></i> مقارنة سعر التكلفة
+                </a></li>
+                @endcan
+                @can('product_invoices.view')
+                <li>
+                    <a class="nav-link" href="{{ route('product.invoices') }}">
+                        <i class="fas fa-file-invoice-dollar me-2 nav-ico ico-price"></i> حركة مشتريات الصنف
+                    </a>
+                </li>
+                @endcan
+                @can('price_changes.view')
+                <li>
+                    <a class="nav-link" href="{{ route('price.change.report') }}">
+                        <i class="fas fa-tags me-2 nav-ico ico-price"></i> تقرير تغير أسعار الشراء
+                    </a>
+                </li>
+                @endcan
+            </ul>
+        </li>
+        @endcanany
+
+        @canany(['purchase_orders.view', 'quotations.view', 'suppliers.view', 'receipt_reports.view'])
+        <!-- التوريدات -->
+<li class="nav-item dropdown">
+    <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="suppliesDropdown" role="button"
+        aria-expanded="false">
+        <i class="fas fa-truck-fast me-2 nav-ico ico-supply"></i>
+        <span class="sidebar-text">التوريدات</span>
+    </a>
+    <ul class="dropdown-menu" aria-labelledby="suppliesDropdown">
+        
+        @can('purchase_orders.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('purchase_orders.index') }}">
+                <i class="fas fa-file-contract me-2 nav-ico ico-supply"></i> إدارة التوريدات 
+            </a>
+        </li>
+        @endcan
+        @can('quotations.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('quotations.index') }}">
+                <i class="fas fa-tags me-2 nav-ico ico-price"></i> عروض الأسعار 
+            </a>
+        </li>
+        @endcan
+        @can('quotations.view')
+        <li>
+            <a class="dropdown-item" href="{{ route('supplier-quotations.comparisons-report') }}">
+                <i class="fas fa-chart-bar me-2 nav-ico ico-report"></i> تقرير مقارنة العروض 
+            </a>
+        </li>
+        @endcan
+
+        @can('suppliers.view')
+        <li><a class="dropdown-item" href="{{ route('suppliers.index') }}">
+                    <i class="fas fa-handshake me-2 nav-ico ico-people"></i> إدارة الموردين
+                </a></li>
+        @endcan
+        <!-- الموردين الخارجيين -->
+        <!--<li>-->
+        <!--    <a class="dropdown-item" href="#">-->
+        <!--        <i class="fas fa-globe-asia me-2"></i> الموردين الخارجيين-->
+        <!--    </a>-->
+        <!--</li>-->
+        
+        <!-- التوريدات الخارجية - أصبحت في قائمة فرعية -->
+        <!--<li class="dropdown-submenu">-->
+        <!--    <a class="dropdown-item dropdown-toggle" href="#">-->
+        <!--        <i class="fas fa-file-export me-2"></i> التوريدات الخارجية-->
+        <!--    </a>-->
+        <!--    <ul class="dropdown-menu">-->
+        <!--        <li>-->
+        <!--            <a class="dropdown-item" href="#">-->
+        <!--                <i class="fas fa-shopping-cart me-2"></i> أوامر التوريد الخارجية-->
+        <!--            </a>-->
+        <!--        </li>-->
+        <!--        <li>-->
+        <!--            <a class="dropdown-item" href="#">-->
+        <!--                <i class="fas fa-plus-circle me-2"></i> تسجيل عرض سعر خارجي-->
+        <!--            </a>-->
+        <!--        </li>-->
+        <!--    </ul>-->
+        <!--</li>-->
+
+        @can('receipt_reports.view')
+        <li class="dropdown-submenu">
+            <a class="dropdown-item dropdown-toggle" href="#">
+                <i class="fas fa-chart-line me-2 nav-ico ico-report"></i> التقارير
+            </a>
+            <ul class="dropdown-menu">
+                @can('receipt_reports.view')
+                <li>
+                    <a class="dropdown-item" href="{{ route('goods_receipts.reports.order-receipt-mix') }}">
+                        <i class="fas fa-clipboard-list me-2 nav-ico ico-report"></i> تقرير التوريدات العام
+                    </a>
+                </li>
+                @endcan
+                @can('receipt_reports.view')
+                <li>
+                    <a class="dropdown-item" href="{{ route('goods_receipts.reports.by-warehouse') }}">
+                        <i class="fas fa-warehouse me-2 nav-ico ico-wh"></i> تقرير الأستلام بالمخزن
+                    </a>
+                </li>
+                @endcan
+                @can('receipt_reports.view')
+                <li>
+                    <a class="dropdown-item" href="{{ route('goods_receipts.reports.by-product') }}">
+                        <i class="fas fa-boxes me-2 nav-ico ico-in"></i> تقرير الأستلام بالصنف
+                    </a>
+                </li>
+                @endcan
+            </ul>
+        </li>
+        @endcan
+    </ul>
+</li>
+@endcanany
+
+        <!-- قائمة المستخدم -->
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown" href="#" id="userDropdown"
+                role="button" aria-expanded="false">
+                <i class="fas fa-user-circle me-2 nav-ico ico-user"></i>
+                @auth
+                    <span class="sidebar-text">{{ Auth::user()->name }}</span>
+                @endauth
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="userDropdown">
+                <li><a class="dropdown-item" href="{{ route('profile.edit') }}">
+                    <i class="fas fa-id-card me-2 nav-ico ico-user"></i> الملف الشخصي
+                </a></li>
+                @can('permissions.view')
+                    <li><a class="dropdown-item" href="{{ route('permissions.index') }}">
+                        <i class="fas fa-key me-2 nav-ico ico-key"></i> الصلاحيات
+                    </a></li>
+                    @endcan
+                     @can('منظومة')
+                    <li><a class="dropdown-item" href="{{ route('register') }}">
+                        <i class="fas fa-user-plus me-2 nav-ico ico-add"></i> إضافة مستخدم
+                    </a></li>
+                                    @endcan
+   @can('users.view')
+                    <li><a class="dropdown-item" href="{{ route('users.index') }}">
+                        <i class="fas fa-users-cog me-2 nav-ico ico-people"></i> إدارة المستخدمين
+                    </a></li>
+                <li>
+                       @endcan
+                    <form method="POST" action="{{ route('logout') }}" id="logoutForm">
+                        @csrf
+                        <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logoutForm').submit();">
+                            <i class="fas fa-sign-out-alt me-2 nav-ico ico-logout"></i> تسجيل الخروج
+                        </a>
+                    </form>
+                </li>
+            </ul>
+        </li>
+    </ul>
+</nav>
+
+<script>
+    if (!document.documentElement.classList.contains('sb-collapsed')) {
+        document.getElementById('sidebar').classList.remove('collapsed');
+    }
+</script>
+<div class="sb-backdrop no-print" id="sbBackdrop" hidden></div>
+<div class="nav-palette" id="navPalette" hidden>
+    <div class="nav-palette-backdrop" data-close="1"></div>
+    <div class="nav-palette-panel" role="dialog" aria-label="بحث الصفحات">
+        <div class="nav-palette-search">
+            <i class="fas fa-search"></i>
+            <input id="navPaletteInput" type="search" placeholder="ابحث عن الصفحة" autocomplete="off">
+            <button type="button" class="nav-palette-esc" data-close="1" aria-label="إغلاق"><i class="fas fa-xmark"></i></button>
+        </div>
+        <div class="nav-palette-list" id="navPaletteList"></div>
+    </div>
+</div>
+
+<style>
+    /* ضمان أن المودال فوق السايدبار */
+    .modal {
+        z-index: 1050 !important;
+    }
+
+    .modal-backdrop {
+        z-index: 1040 !important;
+    }
+
+    /* تنسيق السايدبار - محافظ على اللون الأصلي */
+    .sidebar {
+        position: fixed;
+        top: 0;
+        right: 0;
+        height: 100vh;
+        width: var(--sb-open, 250px);
+        background:
+            radial-gradient(120% 40% at 100% 0%, rgba(212, 168, 86, 0.16), transparent 60%),
+            linear-gradient(180deg, #0a2f52, #162f6a);
+        color: #fff;
+        transition: width 0.3s ease;
+        z-index: 999;
+        overflow-y: auto;
+        box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
+        font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+    }
+
+    .sidebar.collapsed {
+        width: var(--sb-closed, 70px);
+    }
+
+    .sidebar.collapsed .sidebar-text,
+    .sidebar.collapsed .dropdown-toggle::after,
+    .sidebar.collapsed .sidebar-brand span {
+        display: none;
+    }
+
+    .sidebar.collapsed .nav-link {
+        justify-content: center;
+        align-items: center;
+        padding: 12px;
+    }
+
+    /* تنسيق اللوجو واسم الشركة */
+    .sidebar-brand {
+        display: flex;
+        align-items: center;
+        padding: 14px 12px;
+        border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        text-decoration: none;
+        gap: 4px;
+        overflow: hidden;
+    }
+
+    .brand-logo-wrap {
+        position: relative;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 42px;
+        height: 42px;
+        flex-shrink: 0;
+        background: #fff;
+        border-radius: 12px;
+        animation: logoPulse 3.2s ease-in-out infinite;
+    }
+
+    .sidebar-brand img {
+        height: 30px;
+        width: auto;
+        animation: logoTilt 3.8s ease-in-out infinite;
+    }
+
+    .sidebar-brand:hover .brand-logo-wrap {
+        animation: logoBounce 0.65s ease;
+    }
+
+    .brand-name {
+        font-size: 13px;
+        line-height: 1.3;
+        background: linear-gradient(90deg, #ffffff 0%, #ffd166 45%, #ffffff 90%);
+        background-size: 200% auto;
+        -webkit-background-clip: text;
+        background-clip: text;
+        -webkit-text-fill-color: transparent;
+        animation: brandShine 5s linear infinite;
+        white-space: nowrap;
+    }
+
+    @keyframes logoTilt {
+        0%, 100% { transform: rotate(-5deg) translateY(0); }
+        50% { transform: rotate(5deg) translateY(-4px); }
+    }
+
+    @keyframes logoPulse {
+        0%, 100% {
+            box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.28), 0 0 8px rgba(255, 209, 102, 0.18);
+        }
+        50% {
+            box-shadow: 0 0 0 4px rgba(255, 209, 102, 0.5), 0 0 16px rgba(255, 209, 102, 0.4);
+        }
+    }
+
+    @keyframes logoBounce {
+        0% { transform: scale(1) rotate(0deg); }
+        35% { transform: scale(1.12) rotate(-10deg); }
+        65% { transform: scale(0.94) rotate(8deg); }
+        100% { transform: scale(1) rotate(0deg); }
+    }
+
+    @keyframes brandShine {
+        0% { background-position: 0% center; }
+        100% { background-position: 200% center; }
+    }
+
+    /* تنسيق القوائم - كما هو مع تحسين بسيط للأيقونات */
+    .sidebar-nav {
+        padding: 10px;
+    }
+
+    .sidebar-nav .nav-link {
+        display: flex;
+        align-items: center;
+        padding: 10px 15px;
+        color: #fff;
+        border-radius: 8px;
+        margin-bottom: 4px;
+        transition: all 0.2s ease;
+        font-size: 15px;
+        font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+    }
+
+    .sidebar-nav .nav-link:hover,
+    .sidebar-nav .nav-link.active {
+        background: linear-gradient(90deg, rgba(212, 168, 86, 0.08), rgba(212, 168, 86, 0.22));
+        color: #fff;
+        font-weight: 700;
+        box-shadow: inset -3px 0 0 #ffd166;
+    }
+
+    .sidebar-nav .nav-link:hover i,
+    .sidebar-nav .nav-link.active i {
+        transform: scale(1.18);
+        filter: brightness(1.25) drop-shadow(0 0 4px currentColor);
+    }
+
+    /* تنسيق الأيقونات - حجم وتنسيق موحد */
+    .sidebar-nav .nav-link i,
+    .sidebar-nav .nav-link .nav-ico {
+        font-size: 16px;
+        width: 24px;
+        text-align: center;
+        transition: transform 0.2s ease, filter 0.2s ease;
+        flex-shrink: 0;
+    }
+
+    /* تنسيق القوائم المنسدلة - كما هو */
+    .sidebar-nav .dropdown-menu {
+        position: static !important;
+        width: 100%;
+        background: transparent;
+        border-right: 2px solid rgba(255, 255, 255, 0.12);
+        border: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        border-radius: 8px;
+        margin-top: 0;
+        padding: 0;
+        margin: 0;
+        transform: none !important;
+        top: auto !important;
+        left: auto !important;
+        display: none;
+        border-radius: 3px;
+    }
+
+    .sidebar-nav .dropdown-menu.show {
+        display: block;
+    }
+
+    .sidebar-nav .dropdown-item {
+        display: flex;
+        align-items: center;
+        padding: 8px 20px;
+        color: #fffefe;
+        font-size: 15px;
+        transition: all 0.2s ease;
+        font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+        text-shadow:
+            1px 1px 2px rgba(0, 0, 0, 2),
+            -1px 1px 2px rgba(0, 0, 0, 2),
+            1px -1px 2px rgba(0, 0, 0, 0.9),
+            -1px -1px 2px rgba(0, 0, 0, 0.9);
+    }
+
+    .sidebar-nav .dropdown-item:hover,
+    .sidebar-nav .dropdown-item.active {
+        background: rgba(255, 209, 102, 0.14);
+        color: #ffd166;
+        font-weight: 700;
+    }
+
+    /* تحسين تنسيق الأيقونات في القوائم المنسدلة */
+    .sidebar-nav .dropdown-item i {
+        font-size: 14px;
+        width: 20px;
+        margin-left: 8px;
+        text-align: center;
+        flex-shrink: 0;
+    }
+
+    .sidebar-nav .dropdown-item:hover i {
+        transform: scale(1.15);
+        filter: brightness(1.25) drop-shadow(0 0 4px currentColor);
+    }
+
+    /* ألوان الأيقونات حسب نوع القائمة */
+    .ico-alert { color: #ffd166; }
+    .ico-request { color: #4fc3f7; }
+    .ico-in { color: #69f0ae; }
+    .ico-out { color: #ffab40; }
+    .ico-report { color: #ce93d8; }
+    .ico-custody { color: #f48fb1; }
+    .ico-wh { color: #80deea; }
+    .ico-set { color: #ffd54f; }
+    .ico-audit { color: #90caf9; }
+    .ico-supply { color: #ffcc80; }
+    .ico-user { color: #80cbc4; }
+    .ico-add { color: #81c784; }
+    .ico-list { color: #64b5f6; }
+    .ico-return { color: #ff8a65; }
+    .ico-people { color: #ba68c8; }
+    .ico-doc { color: #a5d6a7; }
+    .ico-move { color: #4dd0e1; }
+    .ico-balance { color: #fff176; }
+    .ico-truck { color: #ffb74d; }
+    .ico-clock { color: #ffd54f; }
+    .ico-key { color: #ffe082; }
+    .ico-logout { color: #ef9a9a; }
+    .ico-price { color: #ffd54f; }
+    .ico-dormant { color: #bcaaa4; }
+
+    /* تنسيق القوائم الفرعية - كما هو */
+    .dropdown-submenu {
+        position: relative;
+    }
+
+    .dropdown-submenu > .dropdown-menu {
+        top: 0;
+        right: 100%;
+        margin-top: -6px;
+        margin-right: -1px;
+        border-radius: 6px;
+        display: none;
+        position: absolute;
+        background: #06499b;
+        min-width: 200px;
+        z-index: 1001;
+    }
+
+    .dropdown-submenu.show-submenu > .dropdown-menu {
+        display: block;
+    }
+
+    /* سهم القوائم الفرعية - كما هو */
+    .dropdown-submenu > .dropdown-item.dropdown-toggle::after {
+        content: "◀";
+        float: left;
+        margin-left: 5px;
+        border: none;
+        transition: transform 0.3s;
+    }
+
+    .dropdown-submenu.show-submenu > .dropdown-item.dropdown-toggle::after {
+        transform: rotate(-90deg);
+    }
+    
+    @media print {
+        .sidebar-toggle {
+             display: none !important;
+        }
+        
+    }
+    .nav-palette { position: fixed; inset: 0; z-index: 3000; display: flex; align-items: flex-start; justify-content: center; padding: 12vh 16px 16px; }
+    .nav-palette[hidden] { display: none !important; }
+    .nav-palette-backdrop { position: absolute; inset: 0; background: rgba(4, 12, 24, 0.72); }
+    .nav-palette-panel { position: relative; width: min(560px, 100%); background: linear-gradient(180deg, #14375f, #0b1c33); border: 1px solid rgba(245, 215, 138, 0.7); border-radius: 22px; overflow: hidden; }
+    .nav-palette-search { display: flex; align-items: center; gap: 10px; margin: 16px; padding: 8px 14px; border-radius: 999px; border: 1px solid rgba(245, 215, 138, 0.7); color: #f5d78a; background: rgba(255,255,255,.06); box-shadow: 0 0 0 4px rgba(212,168,86,.12); }
+    .nav-palette-search input { flex: 1; border: 0; outline: 0; background: transparent; color: #fff; text-align: right; }
+    .nav-palette-esc { border: 0; background: transparent; color: #f8e7b8; }
+    .nav-palette-list { max-height: 46vh; overflow: auto; padding: 0 12px 14px; }
+    .nav-hit { width: 100%; text-align: right; border: 0; background: transparent; color: #fff; border-radius: 10px; padding: 10px 12px; }
+    .nav-hit:hover { background: rgba(212, 168, 86, 0.16); }
+
+    /* زر التبديل - كما هو */
+    .sidebar-toggle {
+        position: fixed;
+        top: 15px;
+        right: 265px;
+        z-index: 1010;
+        background: #0a2f52;
+        color: #ffd166;
+        border: none;
+        border-radius: 50%;
+        width: 36px;
+        height: 36px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        transition: right 0.3s ease, transform 0.2s ease;
+        box-shadow: 0 0 0 2px rgba(255, 209, 102, 0.25);
+    }
+
+    .sidebar-toggle:hover {
+        transform: rotate(90deg);
+        color: #fff;
+    }
+
+    .sidebar-toggle.collapsed {
+        right: 70px;
+    }
+
+    /* تعطيل القوائم المنسدلة عند الإغلاق - كما هو */
+    .sidebar.collapsed .dropdown-toggle {
+        pointer-events: none;
+    }
+
+    /* التصميم المتجاوب - كما هو */
+    @media (max-width: 768px) {
+        .sidebar {
+            width: 240px;
+            transform: translateX(100%);
+        }
+
+        .sidebar.active {
+            transform: translateX(0);
+        }
+
+        .sidebar-toggle {
+            right: 15px;
+        }
+
+        .sidebar-toggle.collapsed {
+            right: 15px;
+        }
+    }
+
+    /* إزاحة المحتوى عند فتح السايدبار - كما هو */
+    .container {
+        width: 100%;
+        transition: transform 0.3s ease;
+    }
+
+    .sidebar.collapsed .brand-logo-wrap {
+        width: 34px;
+        height: 34px;
+        border-radius: 10px;
+    }
+
+    .sidebar.collapsed .sidebar-brand img {
+        height: 22px;
+        width: auto;
+    }
+
+    .sidebar.collapsed .sidebar-brand {
+        justify-content: center;
+        padding: 12px 8px;
+    }
+
+    /* تنسيق أيقونة الجرس في السايدبار - كما هو */
+    .bell-alert {
+        font-size: 18px;
+        transition: transform 0.4s ease;
+    }
+
+    /* تنسيق الجرس عند تصغير السايدبار - كما هو */
+    .sidebar.collapsed .bell-alert {
+        font-size: 24px;
+        display: block !important;
+        margin: 0 auto;
+        animation: bellShake 1.5s ease-in-out infinite;
+    }
+
+    /* إضافة حركة اهتزاز للجرس - كما هو */
+    @keyframes bellShake {
+        0% { transform: rotate(0deg); }
+        10% { transform: rotate(10deg); }
+        20% { transform: rotate(-10deg); }
+        30% { transform: rotate(25deg); }
+        40% { transform: rotate(-25deg); }
+        50% { transform: rotate(10deg); }
+        60% { transform: rotate(-10deg); }
+        70% { transform: rotate(5deg); }
+        100% { transform: rotate(-5deg); }
+    }
+
+    /* التأكد من أن الجرس يظهر في القائمة المنسدلة حتى في الوضع المغلق - كما هو */
+    .sidebar.collapsed .nav-link .bell-alert {
+        visibility: visible;
+    }
+
+    /* ضمان عدم إخفاء الجرس مع النصوص في الوضع المغلق - كما هو */
+    .sidebar.collapsed .nav-link .bell-alert {
+        display: inline-block !important;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .brand-logo-wrap,
+        .sidebar-brand img,
+        .brand-name,
+        .bell-alert {
+            animation: none !important;
+        }
+    }
+
+
+@media print {
+    .no-print {
+        display: none !important;
+    }
+}
+
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const sidebar = document.getElementById('sidebar');
+        const toggleBtn = document.getElementById('sidebarToggle');
+        const mainContainer = document.getElementById('container');
+
+        function setCollapsed(collapsed) {
+            sidebar.classList.toggle('collapsed', collapsed);
+            document.documentElement.classList.toggle('sb-collapsed', collapsed);
+            if (toggleBtn) toggleBtn.classList.toggle('collapsed', collapsed);
+            localStorage.setItem('ims.sidebar.collapsed', collapsed ? '1' : '0');
+        }
+
+        setCollapsed(localStorage.getItem('ims.sidebar.collapsed') !== '0');
+
+        if (toggleBtn) {
+            toggleBtn.addEventListener('click', function() {
+                setCollapsed(!sidebar.classList.contains('collapsed'));
+            });
+        }
+
+        // إدارة القوائم المنسدلة الرئيسية
+        const mainDropdownToggles = document.querySelectorAll('.click-only-dropdown');
+        mainDropdownToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const dropdownMenu = this.nextElementSibling;
+                const isCurrentlyOpen = dropdownMenu.classList.contains('show');
+
+                // إغلاق جميع القوائم الرئيسية الأخرى
+                document.querySelectorAll('.sidebar-nav > .nav-item > .dropdown-menu.show')
+                    .forEach(menu => {
+                        if (menu !== dropdownMenu) {
+                            menu.classList.remove('show');
+                            menu.querySelectorAll('.dropdown-submenu').forEach(sub => {
+                                sub.classList.remove('show-submenu');
+                            });
+                        }
+                    });
+
+                dropdownMenu.classList.toggle('show', !isCurrentlyOpen);
+            });
+        });
+
+        // إدارة القوائم الفرعية
+        const submenuToggles = document.querySelectorAll('.dropdown-submenu > .dropdown-item.dropdown-toggle');
+        submenuToggles.forEach(toggle => {
+            toggle.addEventListener('click', function(e) {
+                e.preventDefault();
+                e.stopPropagation();
+
+                const parentSubmenu = this.closest('.dropdown-submenu');
+                const isCurrentlyOpen = parentSubmenu.classList.contains('show-submenu');
+
+                // إغلاق القوائم الفرعية الأخرى في نفس القائمة
+                const parentDropdown = parentSubmenu.closest('.dropdown-menu');
+                if (parentDropdown) {
+                    parentDropdown.querySelectorAll('.dropdown-submenu.show-submenu').forEach(otherSub => {
+                        if (otherSub !== parentSubmenu) {
+                            otherSub.classList.remove('show-submenu');
+                        }
+                    });
+                }
+
+                parentSubmenu.classList.toggle('show-submenu', !isCurrentlyOpen);
+            });
+        });
+
+        // إغلاق القوائم المنسدلة وطي السايدبار عند النقر خارج السايدبار
+        document.addEventListener('click', function(e) {
+            if (!e.target.closest('.sidebar') && !e.target.closest('#appTopbar') && !e.target.closest('#navPalette')) {
+                // إغلاق جميع القوائم المنسدلة
+                document.querySelectorAll('.dropdown-menu.show').forEach(menu => {
+                    menu.classList.remove('show');
+                });
+                document.querySelectorAll('.dropdown-submenu.show-submenu').forEach(sub => {
+                    sub.classList.remove('show-submenu');
+                });
+
+                // إذا كان السايدبار مفتوحاً (غير مطوي) فإننا نطويه
+                if (!sidebar.classList.contains('collapsed')) {
+                    setCollapsed(true);
+                }
+            }
+        });
+
+        // التأكد من ظهور أيقونة الجرس
+        const bellIcons = document.querySelectorAll('.bell-alert');
+        bellIcons.forEach(bell => {
+            bell.style.display = 'inline-block';
+        });
+
+        const finderButtons = [document.getElementById('tbSearch')];
+        const palette = document.getElementById('navPalette');
+        const paletteInput = document.getElementById('navPaletteInput');
+        const paletteList = document.getElementById('navPaletteList');
+        if (palette && paletteInput && paletteList) {
+            function openPalette() {
+                palette.hidden = false;
+                paletteInput.value = '';
+                renderHits('');
+                paletteInput.focus();
+            }
+            function closePalette() { palette.hidden = true; }
+            function renderHits(query) {
+                const q = query.trim();
+                const links = Array.from(sidebar.querySelectorAll('a[href]')).filter(function (link) {
+                    return link.getAttribute('href') && link.getAttribute('href') !== '#' && !link.classList.contains('sidebar-brand');
+                });
+                paletteList.innerHTML = '';
+                links.forEach(function (link) {
+                    const text = (link.innerText || '').replace(/\s+/g, ' ').trim();
+                    if (!text || (q && text.indexOf(q) === -1)) return;
+                    const button = document.createElement('button');
+                    button.type = 'button';
+                    button.className = 'nav-hit';
+                    button.textContent = text;
+                    button.addEventListener('click', function () { window.location.href = link.href; });
+                    paletteList.appendChild(button);
+                });
+            }
+            finderButtons.forEach(function (button) {
+                if (button) button.addEventListener('click', openPalette);
+            });
+            palette.querySelectorAll('[data-close]').forEach(function (node) {
+                node.addEventListener('click', closePalette);
+            });
+            paletteInput.addEventListener('input', function () { renderHits(paletteInput.value); });
+            document.addEventListener('keydown', function (event) {
+                if ((event.ctrlKey || event.metaKey) && (event.key === 'k' || event.key === 'K')) {
+                    event.preventDefault();
+                    openPalette();
+                }
+                if (event.key === 'Escape') closePalette();
+            });
+        }
+    });
+</script>

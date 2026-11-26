@@ -1,0 +1,16 @@
+
+{
+    "تسجيل الدخول": "تسجيل الدخول",
+    "إدارة الصلاحيات" : "Permissions Management",
+    "إضافة صلاحية جديدة" : "Add New Permission",
+    "اسم الصلاحية" : "Permission Name",
+    "إضافة" : "Add",
+    "الصلاحيات الموجودة" : "Existing Permissions",
+    "رقم" : "Number",
+    "لا توجد صلاحيات مضافة حتى الآن." : "No permissions have been added yet.",
+    "إدارة صلاحيات المستخدمين" : "Manage User Permissions",
+    "اسم المستخدم" : "Username",
+    "الصلاحيات" : "Permissions",
+    "الإجراءات" : "Actions",
+    "حفظ التعديلات" : "Save Changes"
+}
