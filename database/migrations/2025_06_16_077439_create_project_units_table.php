@@ -9,6 +9,7 @@ class CreateProjectUnitsTable extends Migration
     public function up()
     {
         Schema::create('project_units', function (Blueprint $table) {
+            $table->engine = 'InnoDB';
             $table->id();
             $table->unsignedBigInteger('warehouse_id');
             $table->string('unit_name', 255);
