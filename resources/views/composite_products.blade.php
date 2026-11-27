@@ -20,7 +20,7 @@
                         @endcan
                         <!-- جدول المنتجات المجمعة -->
                         <div class="table-responsive">
-                            <table class="table table-bordered table-striped text-center">
+                            <table class="table table-bordered table-striped text-center DataTable">
                                 <thead class="table-success">
                                     <tr>
                                         <th>#</th>

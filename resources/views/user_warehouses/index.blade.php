@@ -14,7 +14,7 @@
 
                     <!-- جدول المستخدمين -->
                     <div class="table-responsive">
-                        <table id="userWarehousesTable" class="table table-bordered table-striped text-center">
+                        <table id="userWarehousesTable" class="table table-bordered table-striped text-center DataTable">
                             <thead class="table-success">
                                 <tr>
                                     <th class="text-center">#</th>
@@ -60,30 +60,4 @@
         </div>
     </div>
 
-    <!-- سكريبت DataTables -->
-    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
-    <script src="https://cdn.datatables.net/1.11.5/js/jquery.dataTables.min.js"></script>
-    <script src="https://cdn.datatables.net/1.11.5/js/dataTables.bootstrap5.min.js"></script>
-    <script>
-        $(document).ready(function() {
-            $('#userWarehousesTable').DataTable({
-                "pageLength": 50,
-                "lengthMenu": [10, 25, 50, 100],
-                "language": {
-                    "lengthMenu": "عرض _MENU_ بالصفحة",
-                    "zeroRecords": "لا توجد سجلات متاحة",
-                    "info": "عرض الصفحة _PAGE_ من _PAGES_",
-                    "infoEmpty": "لا توجد سجلات متاحة",
-                    "infoFiltered": "(تمت تصفيتها من _MAX_ سجل إجمالي)",
-                    "paginate": {
-                        "first": "الأولى",
-                        "last": "الأخيرة",
-                        "next": "التالية",
-                        "previous": "السابقة"
-                    },
-                    "search": "بحث:"
-                }
-            });
-        });
-    </script>
 @endsection

@@ -18,7 +18,8 @@
 
     <form method="POST" action="{{ route('custodies.store') }}" class="c-panel" id="issue-form">
         @csrf
-        <div class="card-body">
+        <div class="c-panel-head">بيانات الإصدار</div>
+        <div class="c-panel-body">
             <div class="row g-3">
                 <div class="col-md-4">
                     <label class="form-label">الشخص</label>
@@ -60,13 +61,13 @@
                 <button type="button" class="btn btn-sm btn-outline-primary" id="add-row">سطر جديد</button>
             </div>
             <div class="table-responsive">
-                <table class="table align-middle" id="items-table">
-                    <thead>
+                <table class="table table-bordered table-hover align-middle" id="items-table">
+                    <thead class="table-dark">
                         <tr>
                             <th>الصنف</th>
                             <th style="width:140px">الكمية</th>
                             <th style="width:180px">موعد الرجوع</th>
-                            <th style="width:70px"></th>
+                            <th style="width:70px">حذف</th>
                         </tr>
                     </thead>
                     <tbody></tbody>

@@ -41,9 +41,10 @@
 
     <div class="c-panel">
         <div class="c-panel-head">الأصناف</div>
-        <table id="movementItemsTable" class="table align-middle mb-0 custody-table">
-            <thead>
+        <table id="movementItemsTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+            <thead class="table-dark">
                 <tr>
+                    <th>#</th>
                     <th>العهدة</th>
                     <th>الصنف</th>
                     <th>الكمية</th>
@@ -53,6 +54,7 @@
             <tbody>
                 @foreach($movement->items as $item)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td><a class="c-link" href="{{ route('custodies.show', $item->custodyItem->custody) }}">{{ $item->custodyItem->custody->custody_number }}</a></td>
                         <td>{{ $item->product->name }}</td>
                         <td data-order="{{ $item->quantity }}">{{ number_format($item->quantity, 3) }}</td>

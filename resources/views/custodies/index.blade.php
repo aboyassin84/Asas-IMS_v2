@@ -83,20 +83,22 @@
         <div class="col-lg-8">
             <div class="c-panel">
                 <div class="c-panel-head">الأشخاص</div>
-                <table id="custodyPeopleTable" class="table align-middle mb-0 custody-table">
-                    <thead>
+                <table id="custodyPeopleTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+                    <thead class="table-dark">
                         <tr>
+                            <th>#</th>
                             <th>الشخص</th>
                             <th>النوع</th>
                             <th>أسطر</th>
                             <th>متأخر</th>
                             <th>القيمة</th>
-                            <th></th>
+                            <th>الإجراءات</th>
                         </tr>
                     </thead>
                     <tbody>
                         @foreach($people as $row)
                             <tr>
+                                <td>{{ $loop->iteration }}</td>
                                 <td>
                                     <div class="c-person">{{ $row['holder']->name }}</div>
                                     <div class="c-muted">{{ $row['holder']->identifier }}</div>
@@ -116,9 +118,10 @@
 
     <div class="c-panel">
         <div class="c-panel-head">العهد المفتوحة</div>
-        <table id="openCustodyTable" class="table align-middle mb-0 custody-table">
-            <thead>
+        <table id="openCustodyTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+            <thead class="table-dark">
                 <tr>
+                    <th>#</th>
                     <th>العهدة</th>
                     <th>الشخص</th>
                     <th>الصنف</th>
@@ -131,6 +134,7 @@
             <tbody>
                 @foreach($openItems as $item)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td><a class="c-link" href="{{ route('custodies.show', $item->custody) }}">{{ $item->custody->custody_number }}</a></td>
                         <td>{{ $item->custody->custodyHolder->name }}</td>
                         <td>{{ $item->product->name }}</td>

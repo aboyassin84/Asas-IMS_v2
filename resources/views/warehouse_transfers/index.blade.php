@@ -996,22 +996,6 @@ function initMainTable() {
                     customize: function(win) { 
                         customizePrint(win, table); 
                     }
-                },
-                {
-                    extend: 'copy',
-                    text: '<i class="fas fa-copy"></i> نسخ',
-                    className: 'btn btn-secondary btn-sm',
-                    exportOptions: {
-                        columns: ':not(:last-child)',
-                        format: {
-                            body: function (data, row, column, node) {
-                                var tempDiv = document.createElement('div');
-                                tempDiv.innerHTML = data;
-                                tempDiv.querySelectorAll('.no-print').forEach(function(e) { e.remove(); });
-                                return tempDiv.textContent.trim();
-                            }
-                        }
-                    }
                 }
             ],
             "drawCallback": function () {
@@ -1105,22 +1089,6 @@ function initDetailsTable() {
                     customize: function(win) { 
                         customizePrint(win, table); 
                     }
-                },
-                {
-                    extend: 'copy',
-                    text: '<i class="fas fa-copy"></i> نسخ',
-                    className: 'btn btn-secondary btn-sm',
-                    exportOptions: {
-                        columns: ':visible',
-                        format: {
-                            body: function (data, row, column, node) {
-                                var tempDiv = document.createElement('div');
-                                tempDiv.innerHTML = data;
-                                tempDiv.querySelectorAll('.no-print').forEach(function(e) { e.remove(); });
-                                return tempDiv.textContent.trim();
-                            }
-                        }
-                    }
                 }
             ],
             "drawCallback": function () {
@@ -1212,21 +1180,6 @@ function initCategoriesTable() {
                     title: 'تجميع الأصناف حسب الفئات',
                     customize: function(win) { 
                         customizePrint(win, table); 
-                    }
-                },
-                {
-                    extend: 'copy',
-                    text: '<i class="fas fa-copy"></i> نسخ',
-                    className: 'btn btn-secondary btn-sm',
-                    exportOptions: {
-                        columns: ':visible',
-                        format: {
-                            body: function (data, row, column, node) {
-                                var tempDiv = document.createElement('div');
-                                tempDiv.innerHTML = data;
-                                return tempDiv.textContent.trim();
-                            }
-                        }
                     }
                 }
             ],

@@ -230,14 +230,6 @@ function initializeDataTable() {
                 customize: function(win) {
                     customizePrint(win);
                 }
-            },
-            {
-                extend: 'copy',
-                text: '<i class="fas fa-copy"></i> نسخ',
-                className: 'btn btn-secondary btn-sm',
-                exportOptions: {
-                    columns: ':visible:not(:last-child)'
-                }
             }
         ],
         "columnDefs": [

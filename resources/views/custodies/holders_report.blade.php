@@ -16,9 +16,10 @@
     </div>
     @include('partials.alerts')
     <div class="c-panel">
-        <table id="holdersReportTable" class="table align-middle mb-0 custody-table">
-            <thead>
+        <table id="holdersReportTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+            <thead class="table-dark">
                 <tr>
+                    <th>#</th>
                     <th>الشخص</th>
                     <th>الرقم</th>
                     <th>النوع</th>
@@ -31,6 +32,7 @@
             <tbody>
                 @foreach($rows as $row)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td><a class="c-link" href="{{ route('custodies.statement_page', ['holder_id' => $row['holder']->id]) }}">{{ $row['holder']->name }}</a></td>
                         <td>{{ $row['holder']->identifier }}</td>
                         <td>{{ $row['holder']->type_label }}</td>

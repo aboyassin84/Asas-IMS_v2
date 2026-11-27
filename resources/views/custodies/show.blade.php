@@ -61,9 +61,10 @@
 
     <div class="c-panel">
         <div class="c-panel-head">الأسطر</div>
-        <table id="custodyLinesTable" class="table align-middle mb-0 custody-table">
-            <thead>
+        <table id="custodyLinesTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+            <thead class="table-dark">
                 <tr>
+                    <th>#</th>
                     <th>الصنف</th>
                     <th>الكمية</th>
                     <th>مرتجع</th>
@@ -78,6 +79,7 @@
             <tbody>
                 @foreach($custody->items as $item)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td>{{ $item->product->name }}</td>
                         <td data-order="{{ $item->quantity }}">{{ number_format($item->quantity, 3) }}</td>
                         <td data-order="{{ $item->returned_qty }}">{{ number_format($item->returned_qty, 3) }}</td>
@@ -95,9 +97,10 @@
 
     <div class="c-panel">
         <div class="c-panel-head">الحركات اللاحقة</div>
-        <table id="custodyLaterMovesTable" class="table align-middle mb-0 custody-table">
-            <thead>
+        <table id="custodyLaterMovesTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+            <thead class="table-dark">
                 <tr>
+                    <th>#</th>
                     <th>الرقم</th>
                     <th>النوع</th>
                     <th>التاريخ</th>
@@ -108,6 +111,7 @@
             <tbody>
                 @foreach($custody->movements as $movement)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td><a class="c-link" href="{{ route('custody_returns.show', $movement) }}">{{ $movement->movement_number }}</a></td>
                         <td>{{ $movement->type_label }}</td>
                         <td data-order="{{ $movement->movement_date->format('Ymd') }}"><span class="c-ltr">{{ $movement->movement_date->format('Y-m-d') }}</span></td>

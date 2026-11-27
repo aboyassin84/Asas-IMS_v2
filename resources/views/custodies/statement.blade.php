@@ -31,9 +31,10 @@
     @if($holder)
         <div class="c-panel">
             <div class="c-panel-head">{{ $holder->name }} — {{ $holder->type_label }}</div>
-            <table id="statementItemsTable" class="table align-middle mb-0 custody-table">
-                <thead>
+            <table id="statementItemsTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+                <thead class="table-dark">
                     <tr>
+                        <th>#</th>
                         <th>العهدة</th>
                         <th>الصنف</th>
                         <th>صدر</th>
@@ -45,6 +46,7 @@
                 <tbody>
                     @foreach($items as $item)
                         <tr>
+                            <td>{{ $loop->iteration }}</td>
                             <td><a class="c-link" href="{{ route('custodies.show', $item->custody) }}">{{ $item->custody->custody_number }}</a></td>
                             <td>{{ $item->product->name }}</td>
                             <td data-order="{{ $item->quantity }}">{{ number_format($item->quantity, 3) }}</td>
@@ -59,9 +61,10 @@
 
         <div class="c-panel">
             <div class="c-panel-head">الحركات</div>
-            <table id="statementMovesTable" class="table align-middle mb-0 custody-table">
-                <thead>
+            <table id="statementMovesTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+                <thead class="table-dark">
                     <tr>
+                        <th>#</th>
                         <th>الرقم</th>
                         <th>النوع</th>
                         <th>التاريخ</th>
@@ -72,6 +75,7 @@
                 <tbody>
                     @foreach($movements as $movement)
                         <tr>
+                            <td>{{ $loop->iteration }}</td>
                             <td><a class="c-link" href="{{ route('custody_returns.show', $movement) }}">{{ $movement->movement_number }}</a></td>
                             <td>{{ $movement->type_label }}</td>
                             <td data-order="{{ $movement->movement_date->format('Ymd') }}"><span class="c-ltr">{{ $movement->movement_date->format('Y-m-d') }}</span></td>

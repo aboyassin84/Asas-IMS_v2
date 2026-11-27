@@ -101,7 +101,62 @@ document.addEventListener('DOMContentLoaded', function () {
 //     });
 // });
 
+function enhanceDtToolbar($wrapper) {
+    if (!$wrapper || !$wrapper.length) return;
+
+    $wrapper.find('.buttons-copy, .buttons-copyHtml5').remove();
+
+    const $filter = $wrapper.find('.dataTables_filter').first();
+    const $buttons = $wrapper.find('.dt-buttons').first();
+    const $length = $wrapper.find('.dataTables_length').first();
+
+    let $bar = $wrapper.children('.dt-toolbar').first();
+    if (!$bar.length) {
+        $bar = $wrapper.children('.top-bar').first();
+    }
+    if (!$bar.length) {
+        $bar = $('<div class="dt-toolbar mb-3"></div>');
+        $wrapper.prepend($bar);
+    }
+    $bar.addClass('dt-toolbar');
+
+    if ($length.length && !$length.closest('.dt-toolbar-start').length) {
+        $length.wrap('<div class="dt-toolbar-start"></div>');
+    }
+    if ($filter.length && !$filter.closest('.dt-toolbar-center').length) {
+        $filter.wrap('<div class="dt-toolbar-center"></div>');
+    }
+    if ($buttons.length && !$buttons.closest('.dt-toolbar-end').length) {
+        $buttons.wrap('<div class="dt-toolbar-end"></div>');
+    }
+
+    const $start = $wrapper.find('.dt-toolbar-start').first();
+    const $center = $wrapper.find('.dt-toolbar-center').first();
+    const $end = $wrapper.find('.dt-toolbar-end').first();
+    if ($start.length) $bar.append($start);
+    if ($center.length) $bar.append($center);
+    if ($end.length) $bar.append($end);
+
+    const $input = $filter.find('input');
+    $input.attr('placeholder', 'ابحث في الجدول...');
+    $filter.contents().filter(function () {
+        return this.nodeType === 3;
+    }).remove();
+    if ($input.length && !$input.closest('.ims-search-box').length) {
+        $input.wrap('<div class="ims-search-box"></div>');
+        $input.before('<i class="fas fa-search" aria-hidden="true"></i>');
+    }
+
+    $wrapper.find('.buttons-excel').addClass('dt-btn-excel');
+    $wrapper.find('.buttons-print').addClass('dt-btn-print');
+    $wrapper.find('.dataTables_length select').addClass('form-select form-select-sm');
+}
+
 $(document).ready(function () {
+    $(document).on('init.dt', function (e, settings) {
+        enhanceDtToolbar($(settings.nTableWrapper));
+    });
+
     // إعدادات عامة للـ DataTable
     const defaultSettings = {
         "pageLength": 50,
@@ -120,7 +175,7 @@ $(document).ready(function () {
             "search": "",
             "searchPlaceholder": "اكتب للبحث..."
         },
-        "dom": '<"top-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mb-3"l<"d-flex gap-2 search-wrapper"fB>>rt<"bottom-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3"ip>',
+        "dom": '<"dt-toolbar mb-3"<"dt-toolbar-start"l><"dt-toolbar-center"f><"dt-toolbar-end"B>>rt<"bottom-bar d-flex flex-wrap justify-content-between align-items-center gap-2 mt-3"ip>',
         "buttons": []
     };
 
@@ -130,6 +185,7 @@ $(document).ready(function () {
 
         // تخطي جدول الحضور وتقرير الحركات (يُهيأ من صفحته ببيانات جاهزة)
         if (tableId === 'attendanceTable' || tableId === 'stockMovementsTable') return;
+        if ($.fn.DataTable.isDataTable(this)) return;
 
         // التحقق من وجود أزرار في آخر عمود
         let excludeLastCol = false;
@@ -148,7 +204,7 @@ $(document).ready(function () {
             {
                 extend: 'excelHtml5',
                 text: '<i class="fas fa-file-excel"></i> Excel',
-                className: 'btn btn-success btn-sm',
+                className: 'btn btn-sm dt-btn-excel',
                 exportOptions: {
                     columns: exportColumns,
                     format: {
@@ -167,7 +223,7 @@ $(document).ready(function () {
             {
                 extend: 'print',
                 text: '<i class="fas fa-print"></i> طباعة',
-                className: 'btn btn-primary btn-sm',
+                className: 'btn btn-sm dt-btn-print',
                 exportOptions: {
                     columns: exportColumns,
                     format: {
@@ -186,22 +242,6 @@ $(document).ready(function () {
                     customizePrint(win, table);
                 }
             },
-            {
-                extend: 'copy',
-                text: '<i class="fas fa-copy"></i> نسخ',
-                className: 'btn btn-secondary btn-sm',
-                exportOptions: {
-                    columns: exportColumns,
-                    format: {
-                        body: function (data, row, column, node) {
-                            let tempDiv = document.createElement('div');
-                            tempDiv.innerHTML = data;
-                            tempDiv.querySelectorAll('.no-print').forEach(e => e.remove());
-                            return tempDiv.textContent.trim();
-                        }
-                    }
-                }
-            }
         ];
 
         // دمج الإعدادات
@@ -209,10 +249,13 @@ $(document).ready(function () {
             "buttons": buttonsConfig,
             "drawCallback": function (settings) {
                 const api = this.api();
-                const startIndex = api.page.info().start;
-                api.rows({ page: 'current' }).nodes().each(function (node, index) {
-                    $(node).find('td:first').html(startIndex + index + 1);
-                });
+                const firstHeader = String($(api.table().header()).find('th:first').text() || '').trim();
+                if (firstHeader === '#' || firstHeader === 'م') {
+                    const startIndex = api.page.info().start;
+                    api.rows({ page: 'current' }).nodes().each(function (node, index) {
+                        $(node).find('td:first').html(startIndex + index + 1);
+                    });
+                }
 
                 $(this).find('tbody tr').each(function (index) {
                     if (index % 2 === 0) {
@@ -226,94 +269,7 @@ $(document).ready(function () {
             },
             "initComplete": function (settings, json) {
                 $(this).addClass('table-striped table-hover');
-
-                // ===== تنسيق عرض الصفحة (يسار) =====
-                const lengthWrapper = $(this).closest('.dataTables_wrapper').find('.dataTables_length');
-                const lengthSelect = lengthWrapper.find('select');
-
-                lengthWrapper.css({
-                    'display': 'flex',
-                    'align-items': 'center',
-                    'gap': '6px',
-                    'flex-shrink': '0'
-                });
-
-                lengthSelect.addClass('form-select form-select-sm');
-                lengthSelect.css({
-                    'width': '70px',
-                    'display': 'inline-block',
-                    'text-align': 'center',
-                    'text-align-last': 'center',
-                    'border-radius': '20px',
-                    'padding': '4px 10px 4px 10px',
-                    'border': '2px solid #e9ecef',
-                    'transition': 'all 0.3s ease',
-                    'font-size': '13px',
-                    'font-weight': '500',
-                    'cursor': 'pointer',
-                    'appearance': 'none',
-                    '-webkit-appearance': 'none',
-                    '-moz-appearance': 'none',
-                    'background': 'white',
-                    'background-image': 'none'
-                });
-
-                lengthSelect.css({
-                    'background-image': "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='8' height='5'%3E%3Cpath d='M0 0l4 5 4-5z' fill='%236c757d'/%3E%3C/svg%3E\")",
-                    'background-repeat': 'no-repeat',
-                    'background-position': 'left 10px center',
-                    'padding-left': '28px',
-                    'padding-right': '10px'
-                });
-
-                lengthSelect.find('option').css('text-align', 'center');
-
-                // ===== تنسيق البحث والأزرار =====
-                const searchWrapper = $(this).closest('.dataTables_wrapper').find('.search-wrapper');
-                const searchInput = $(this).closest('.dataTables_wrapper').find('.dataTables_filter input');
-                const buttonsWrapper = $(this).closest('.dataTables_wrapper').find('.dt-buttons');
-
-                searchWrapper.css({
-                    'display': 'flex',
-                    'align-items': 'center',
-                    'justify-content': 'center',
-                    'flex': '1',
-                    'margin': '0 20px',
-                    'gap': '0'
-                });
-
-                buttonsWrapper.css({
-                    'display': 'flex',
-                    'align-items': 'center',
-                    'gap': '8px',
-                    'flex-shrink': '0',
-                    'margin-right': 'auto'
-                });
-
-                searchInput.attr('placeholder', 'ابحث في الجدول...');
-                searchInput.addClass('form-control form-control-sm ims-search');
-                searchInput.css({
-                    'width': '280px',
-                    'margin': '0 auto'
-                });
-
-                const filterWrapper = $(this).closest('.dataTables_wrapper').find('.dataTables_filter');
-                filterWrapper.contents().filter(function () {
-                    return this.nodeType === 3;
-                }).remove();
-
-                filterWrapper.css({
-                    'margin-left': '50px'
-                });
-
-                // ===== تنسيق شريط المعلومات السفلي =====
-                const infoWrapper = $(this).closest('.dataTables_wrapper').find('.dataTables_info');
-                infoWrapper.css({
-                    'text-align': 'center',
-                    'font-size': '13px',
-                    'color': '#6c757d',
-                    'padding': '8px 0'
-                });
+                enhanceDtToolbar($(this).closest('.dataTables_wrapper'));
             }
         });
 
@@ -1010,16 +966,19 @@ $(document).ready(function () {
                 background-color: #f8f9fa;
             }
             
-            .dataTables_wrapper .top-bar {
+            .dataTables_wrapper .top-bar,
+            .dataTables_wrapper .dt-toolbar {
                 padding: 10px 0;
                 background: white;
                 border-radius: 8px;
-                display: flex !important;
-                flex-wrap: wrap !important;
-                justify-content: space-between !important;
+                display: grid !important;
+                grid-template-columns: minmax(140px, 1fr) minmax(220px, 2fr) minmax(180px, 1fr);
                 align-items: center !important;
-                gap: 5px !important;
+                gap: 12px !important;
             }
+            .dt-toolbar-start { justify-self: start; }
+            .dt-toolbar-center { justify-self: center; width: 100%; display: flex; justify-content: center; }
+            .dt-toolbar-end { justify-self: end; }
             
             .dataTables_wrapper .bottom-bar {
                 padding: 10px 0;
@@ -1065,60 +1024,83 @@ $(document).ready(function () {
                 text-align: center !important;
             }
             
-            /* تنسيق البحث والأزرار */
-            .search-wrapper {
-                display: flex !important;
-                align-items: center !important;
-                justify-content: center !important;
-                flex: 1 !important;
-                margin: 0 20px !important;
-                gap: 0 !important;
-            }
-            
             .dataTables_filter {
                 display: flex !important;
                 align-items: center !important;
-                margin-left: 50px !important;
+                justify-content: center !important;
+                margin: 0 !important;
+                float: none !important;
+                width: auto !important;
             }
-            
-            .dataTables_filter input {
-                width: 280px !important;
+            .ims-search-box {
+                position: relative;
+                width: min(420px, 100%);
+            }
+            .ims-search-box i {
+                position: absolute;
+                right: 16px;
+                top: 50%;
+                transform: translateY(-50%);
+                color: #d4a856;
+                pointer-events: none;
+            }
+            .dataTables_filter input,
+            .ims-search-box input {
+                width: 100% !important;
+                height: 42px !important;
                 text-align: center !important;
-                border-radius: 25px !important;
-                padding: 6px 20px !important;
-                border: 2px solid #e9ecef !important;
-                transition: all 0.3s ease !important;
+                border-radius: 999px !important;
+                padding: 8px 44px !important;
+                border: 2px solid #d4a856 !important;
+                background: #fffdf6 !important;
+                color: #1a2029 !important;
+                font-weight: 700 !important;
                 font-size: 14px !important;
                 margin: 0 !important;
+                box-shadow: 0 6px 16px rgba(212, 168, 86, .16) !important;
+                transition: all 0.2s ease !important;
             }
-            
-            .dataTables_filter input:focus {
-                border-color: #2c3e50 !important;
-                box-shadow: 0 0 0 0.2rem rgba(44, 62, 80, 0.1) !important;
-                width: 320px !important;
+            .dataTables_filter input:focus,
+            .ims-search-box input:focus {
+                border-color: #1a2029 !important;
+                box-shadow: 0 0 0 4px rgba(212, 168, 86, .28) !important;
+                outline: none !important;
             }
-            
-            /* تنسيق الأزرار - في أقصى اليسار */
+            .buttons-copy,
+            .buttons-copyHtml5 { display: none !important; }
             .dt-buttons {
                 display: flex !important;
                 align-items: center !important;
                 gap: 8px !important;
                 flex-shrink: 0 !important;
-                margin-right: auto !important;
-            }
-            
-            .dt-buttons .btn {
-                border-radius: 20px !important;
-                padding: 6px 18px !important;
-                font-size: 13px !important;
                 margin: 0 !important;
-                transition: all 0.3s ease !important;
+            }
+            .dt-buttons .btn {
+                border-radius: 999px !important;
+                padding: 8px 18px !important;
+                font-size: 13px !important;
+                font-weight: 800 !important;
+                margin: 0 !important;
+                transition: all 0.2s ease !important;
                 white-space: nowrap !important;
             }
-            
+            .dt-btn-excel,
+            .buttons-excel {
+                background: linear-gradient(135deg, #1e7e34, #28a745) !important;
+                color: #fff !important;
+                border: 0 !important;
+                box-shadow: 0 6px 14px rgba(40, 167, 69, .28) !important;
+            }
+            .dt-btn-print,
+            .buttons-print {
+                background: #1a2029 !important;
+                color: #f0d39a !important;
+                border: 1px solid #d4a856 !important;
+                box-shadow: 0 6px 14px rgba(26, 32, 41, .22) !important;
+            }
             .dt-buttons .btn:hover {
                 transform: translateY(-2px);
-                box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+                box-shadow: 0 8px 16px rgba(0,0,0,0.18);
             }
             
             .dataTables_paginate .paginate_button {
@@ -1153,77 +1135,29 @@ $(document).ready(function () {
             }
             
             @media (max-width: 992px) {
-                .top-bar {
-                    flex-direction: column !important;
-                    align-items: stretch !important;
-                    gap: 10px !important;
+                .dataTables_wrapper .top-bar,
+                .dataTables_wrapper .dt-toolbar {
+                    grid-template-columns: 1fr !important;
+                    justify-items: center !important;
                 }
-                
-                .search-wrapper {
-                    flex-wrap: wrap !important;
-                    justify-content: center !important;
-                    margin: 5px 0 !important;
+                .dt-toolbar-start,
+                .dt-toolbar-center,
+                .dt-toolbar-end {
+                    justify-self: center !important;
+                    width: 100%;
+                    display: flex;
+                    justify-content: center;
                 }
-                
-                .dataTables_filter {
-                    margin-left: 0 !important;
-                }
-                
-                .dataTables_filter input {
-                    width: 100% !important;
-                    max-width: 300px !important;
-                }
-                
-                .dataTables_filter input:focus {
-                    width: 100% !important;
-                    max-width: 320px !important;
-                }
-                
-                .dt-buttons {
-                    margin-right: 0 !important;
-                }
-                
-                .dt-buttons .btn {
-                    font-size: 11px !important;
-                    padding: 4px 12px !important;
-                }
-            }
-            
-            @media (max-width: 576px) {
-                .top-bar {
-                    flex-direction: column !important;
-                    align-items: center !important;
-                }
-                
-                .dataTables_length {
-                    width: 100% !important;
-                    justify-content: center !important;
-                }
-                
-                .search-wrapper {
-                    flex-direction: column !important;
-                    width: 100% !important;
-                }
-                
-                .dataTables_filter {
-                    margin-left: 0 !important;
-                }
-                
-                .dataTables_filter input {
-                    width: 100% !important;
-                    max-width: 100% !important;
-                }
-                
-                .dt-buttons {
-                    flex-wrap: wrap !important;
-                    justify-content: center !important;
-                    margin-right: 0 !important;
-                }
+                .ims-search-box { width: min(420px, 100%); }
             }
         </style>
     `;
 
     $('head').append(additionalStyles);
+
+    $('.dataTables_wrapper').each(function () {
+        enhanceDtToolbar($(this));
+    });
 });
 
 

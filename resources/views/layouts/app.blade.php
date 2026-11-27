@@ -121,6 +121,31 @@
             vertical-align: middle !important;
         }
 
+        .table thead,
+        .table thead.table-dark,
+        table.dataTable thead {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%) !important;
+            --bs-table-bg: transparent;
+            --bs-table-accent-bg: transparent;
+        }
+
+        .table thead th,
+        .table thead td,
+        .table-dark th,
+        table.dataTable thead th,
+        table.dataTable thead td {
+            background: transparent !important;
+            color: #fff !important;
+            font-weight: 700 !important;
+            border: none !important;
+            border-left: 1px solid rgba(255, 255, 255, .15) !important;
+        }
+
+        .table thead th:last-child,
+        table.dataTable thead th:last-child {
+            border-left: none !important;
+        }
+
         select.form-select,
         select.form-control {
             height: 44px;
@@ -139,6 +164,62 @@
             border-radius: 999px;
             box-shadow: inset 0 0 0 1.5px #c9d8ea;
             font-weight: 600;
+        }
+
+        .dataTables_wrapper .dt-toolbar,
+        .dataTables_wrapper .top-bar {
+            display: grid !important;
+            grid-template-columns: minmax(140px, 1fr) minmax(220px, 2fr) minmax(180px, 1fr);
+            align-items: center;
+            gap: 12px;
+        }
+        .dt-toolbar-start { justify-self: start; }
+        .dt-toolbar-center { justify-self: center; width: 100%; display: flex; justify-content: center; }
+        .dt-toolbar-end { justify-self: end; }
+        .ims-search-box { position: relative; width: min(420px, 100%); }
+        .ims-search-box i {
+            position: absolute; right: 16px; top: 50%; transform: translateY(-50%);
+            color: #d4a856; pointer-events: none;
+        }
+        .dataTables_filter { float: none !important; text-align: center !important; margin: 0 !important; }
+        .dataTables_filter input,
+        .ims-search-box input {
+            width: 100% !important; height: 42px !important;
+            border-radius: 999px !important; border: 2px solid #d4a856 !important;
+            background: #fffdf6 !important; color: #1a2029 !important;
+            font-weight: 700 !important; text-align: center !important;
+            padding: 8px 44px !important;
+            box-shadow: 0 6px 16px rgba(212, 168, 86, .16) !important;
+        }
+        .dataTables_filter input:focus,
+        .ims-search-box input:focus {
+            border-color: #1a2029 !important;
+            box-shadow: 0 0 0 4px rgba(212, 168, 86, .28) !important;
+            outline: none !important;
+        }
+        .buttons-copy, .buttons-copyHtml5 { display: none !important; }
+        .dt-btn-excel, .buttons-excel {
+            background: linear-gradient(135deg, #1e7e34, #28a745) !important;
+            color: #fff !important; border: 0 !important; font-weight: 800 !important;
+            border-radius: 999px !important; padding: 8px 18px !important;
+            box-shadow: 0 6px 14px rgba(40, 167, 69, .28) !important;
+        }
+        .dt-btn-print, .buttons-print {
+            background: #1a2029 !important; color: #f0d39a !important;
+            border: 1px solid #d4a856 !important; font-weight: 800 !important;
+            border-radius: 999px !important; padding: 8px 18px !important;
+            box-shadow: 0 6px 14px rgba(26, 32, 41, .22) !important;
+        }
+        @media (max-width: 992px) {
+            .dataTables_wrapper .dt-toolbar,
+            .dataTables_wrapper .top-bar {
+                grid-template-columns: 1fr !important;
+                justify-items: center !important;
+            }
+            .dt-toolbar-start, .dt-toolbar-center, .dt-toolbar-end {
+                justify-self: center !important; width: 100%;
+                display: flex; justify-content: center;
+            }
         }
 
         .select2-container--default .select2-selection--single,
@@ -266,12 +347,21 @@
         }
 
         #navPaletteInput {
-            color: #fff !important;
-            background-color: transparent !important;
+            color: #111 !important;
+            caret-color: #111 !important;
+            background-color: #fff !important;
             background-image: none !important;
             box-shadow: none !important;
-            height: 36px !important;
-            padding: 0 8px !important;
+            height: 40px !important;
+            padding: 0 12px !important;
+            text-align: center !important;
+            -webkit-text-fill-color: #111 !important;
+        }
+        #navPaletteInput::placeholder {
+            color: #6b7280 !important;
+            -webkit-text-fill-color: #6b7280 !important;
+            opacity: 1 !important;
+            text-align: center;
         }
 
         .badge {

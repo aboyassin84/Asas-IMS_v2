@@ -17,7 +17,8 @@
     @include('partials.alerts')
 
     <form method="GET" class="c-panel mb-3">
-        <div class="card-body row g-2 align-items-end">
+        <div class="c-panel-head">اختيار الشخص</div>
+        <div class="c-panel-body row g-2 align-items-end">
             <div class="col-md-6">
                 <label class="form-label">الشخص</label>
                 <select name="holder_id" class="form-select" required>
@@ -37,7 +38,8 @@
         <form method="POST" action="{{ route('custody_returns.store') }}" class="c-panel">
             @csrf
             <input type="hidden" name="custody_holder_id" value="{{ $holder->id }}">
-            <div class="card-body">
+            <div class="c-panel-head">تسجيل الحركة — {{ $holder->name }}</div>
+            <div class="c-panel-body">
                 <div class="row g-3 mb-3">
                     <div class="col-md-3">
                         <label class="form-label">نوع الحركة</label>
@@ -68,8 +70,8 @@
                     </div>
                 </div>
 
-                <table class="table align-middle">
-                    <thead>
+                <table class="table table-bordered table-hover align-middle">
+                    <thead class="table-dark">
                         <tr>
                             <th>العهدة</th>
                             <th>الصنف</th>

@@ -42,9 +42,10 @@
 
     <div class="c-panel">
         <div class="c-panel-head">الحركات من <span class="c-ltr">{{ $from }}</span> إلى <span class="c-ltr">{{ $to }}</span></div>
-        <table id="custodyMovementsTable" class="table align-middle mb-0 custody-table">
-            <thead>
+        <table id="custodyMovementsTable" class="table table-bordered table-hover table-striped align-middle mb-0 DataTable">
+            <thead class="table-dark">
                 <tr>
+                    <th>#</th>
                     <th>الرقم</th>
                     <th>النوع</th>
                     <th>التاريخ</th>
@@ -57,6 +58,7 @@
             <tbody>
                 @foreach($movements as $movement)
                     <tr>
+                        <td>{{ $loop->iteration }}</td>
                         <td><a class="c-link" href="{{ route('custody_returns.show', $movement) }}">{{ $movement->movement_number }}</a></td>
                         <td>@include('custodies._status', ['status' => $movement->type, 'label' => $movement->type_label])</td>
                         <td data-order="{{ $movement->movement_date->format('Ymd') }}"><span class="c-ltr">{{ $movement->movement_date->format('Y-m-d') }}</span></td>
