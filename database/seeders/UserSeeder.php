@@ -12,9 +12,9 @@ class UserSeeder extends Seeder
     public function run(): void
     {
         $user = User::firstOrCreate(
-            ['email' => 'admin@asas.local'],
+            ['email' => 'aboyassin.coding@gmail.com'],
             [
-                'name' => 'مدير النظام',
+                'name' => 'الادمن',
                 'password' => Hash::make('password'),
                 'status' => 'active',
                 'role' => 'admin',

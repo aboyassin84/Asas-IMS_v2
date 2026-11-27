@@ -28,8 +28,6 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="{{ asset('favicon.ico') }}">
 
-    <!-- App Styles -->
-    <!--@vite(['resources/css/' . (app()->getLocale() === 'ar' ? 'rtl' : 'ltr') . '.css'])-->
 
     <link rel="stylesheet" href="{{ asset('/assets/css/rtl.css') }}">
     <link rel="stylesheet" href="{{ asset('assets/css/app-shell.css') }}?v={{ @filemtime(public_path('assets/css/app-shell.css')) }}">
