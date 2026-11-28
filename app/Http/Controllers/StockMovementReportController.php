@@ -49,13 +49,6 @@ class StockMovementReportController extends Controller
                 'product:id,name,unit,barcodes',
                 'warehouse:id,name',
                 'user:id,name',
-                'purchaseInvoice:id,invoice_number,supplier_id',
-                'purchaseInvoice.supplier:id,name',
-                'saleInvoice:id,invoice_number',
-                'dispatchNote:id,note_number,project_unit_id',
-                'dispatchNote.projectUnit:id,unit_name',
-                'dispatchReturnNote:id,return_number,project_unit_id',
-                'dispatchReturnNote.projectUnit:id,unit_name',
                 'custody:id,custody_number',
                 'transfer:id,invoice_number',
                 'goodsReceipt:id,receipt_number,supplier_id',
@@ -98,9 +91,9 @@ class StockMovementReportController extends Controller
             if ($selectedUnitId) {
                 $query->where(function ($q) use ($selectedUnitId) {
                     $q->where('project_unit_id', $selectedUnitId)
-                        ->orWhereHas('dispatchNote', function ($q) use ($selectedUnitId) {
+                        ->orWhereHas('projectDispatch', function ($q) use ($selectedUnitId) {
                             $q->where('project_unit_id', $selectedUnitId);
-                        })->orWhereHas('dispatchReturnNote', function ($q) use ($selectedUnitId) {
+                        })->orWhereHas('projectDispatchReturn', function ($q) use ($selectedUnitId) {
                             $q->where('project_unit_id', $selectedUnitId);
                         });
                 });
@@ -280,11 +273,7 @@ class StockMovementReportController extends Controller
 
     private function formatNoteText(StockMovement $movement): string
     {
-        return $movement->dispatchNote?->note_number
-            ?? $movement->dispatchReturnNote?->return_number
-            ?? $movement->custody?->custody_number
-            ?? $movement->purchaseInvoice?->invoice_number
-            ?? $movement->saleInvoice?->invoice_number
+        return $movement->custody?->custody_number
             ?? $movement->transfer?->invoice_number
             ?? $movement->goodsReceipt?->receipt_number
             ?? $movement->purchaseOrder?->order_number
@@ -296,36 +285,20 @@ class StockMovementReportController extends Controller
 
     private function formatSupplierText(StockMovement $movement): string
     {
-        return $movement->purchaseInvoice?->supplier?->name
-            ?? $movement->goodsReceipt?->supplier?->name
+        return $movement->goodsReceipt?->supplier?->name
             ?? $movement->purchaseOrder?->supplier?->name
             ?? 'ــــــ';
     }
 
     private function formatProjectUnitText(StockMovement $movement): string
     {
-        return $movement->dispatchNote?->projectUnit?->unit_name
-            ?? $movement->dispatchReturnNote?->projectUnit?->unit_name
-            ?? $movement->projectUnit?->unit_name
-            ?? 'ــــــ';
+        return $movement->projectUnit?->unit_name ?? 'ــــــ';
     }
 
     private function formatNoteHtml(StockMovement $movement): string
     {
-        if ($movement->dispatchNote?->note_number) {
-            return $this->noteBadge('bg-primary', $movement->dispatchNote->note_number);
-        }
-        if ($movement->dispatchReturnNote?->return_number) {
-            return $this->noteBadge('bg-warning text-dark', $movement->dispatchReturnNote->return_number);
-        }
         if ($movement->custody?->custody_number) {
             return $this->noteBadge('bg-info', $movement->custody->custody_number);
-        }
-        if ($movement->purchaseInvoice?->invoice_number) {
-            return $this->noteBadge('bg-success', $movement->purchaseInvoice->invoice_number);
-        }
-        if ($movement->saleInvoice?->invoice_number) {
-            return $this->noteBadge('bg-warning text-dark', $movement->saleInvoice->invoice_number);
         }
         if ($movement->transfer?->invoice_number) {
             return $this->noteBadge('bg-secondary', $movement->transfer->invoice_number);
@@ -355,8 +328,7 @@ class StockMovementReportController extends Controller
 
     private function formatSupplierHtml(StockMovement $movement): string
     {
-        $name = $movement->purchaseInvoice?->supplier?->name
-            ?? $movement->goodsReceipt?->supplier?->name
+        $name = $movement->goodsReceipt?->supplier?->name
             ?? $movement->purchaseOrder?->supplier?->name;
 
         if ($name) {
@@ -367,14 +339,6 @@ class StockMovementReportController extends Controller
 
     private function formatProjectUnitHtml(StockMovement $movement): string
     {
-        if ($movement->dispatchNote?->projectUnit) {
-            return '<span class="cell-text"><i class="fas fa-building text-warning me-1"></i>'
-                . e($movement->dispatchNote->projectUnit->unit_name) . '</span>';
-        }
-        if ($movement->dispatchReturnNote?->projectUnit) {
-            return '<span class="cell-text"><i class="fas fa-building text-info me-1"></i>'
-                . e($movement->dispatchReturnNote->projectUnit->unit_name) . '</span>';
-        }
         if ($movement->projectUnit) {
             return '<span class="cell-text"><i class="fas fa-building text-secondary me-1"></i>'
                 . e($movement->projectUnit->unit_name) . '</span>';

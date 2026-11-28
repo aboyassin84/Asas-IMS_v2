@@ -112,6 +112,7 @@ return [
             'label' => 'حركات العهد', 'group' => 'العهد',
             'actions' => ['create'],
             'controllers' => ['CustodyMovementController'],
+            'routes' => ['custody_returns.*', 'custody_damages.report'],
             'legacy' => ['استرجاع العهد' => 'create'],
         ],
         'custody_statement' => [

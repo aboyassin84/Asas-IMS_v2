@@ -701,6 +701,7 @@ Route::middleware('permission:استرجاع العهد')->group(function () {
     Route::get('/custody-movements', [CustodyMovementController::class, 'index'])->name('custody_returns.index');
     Route::get('/custody-movements/create', [CustodyMovementController::class, 'create'])->name('custody_returns.create');
     Route::post('/custody-movements', [CustodyMovementController::class, 'store'])->name('custody_returns.store');
+    Route::get('/custody-damages', [CustodyMovementController::class, 'damagesReport'])->name('custody_damages.report');
     Route::get('/custody-movements/{movement}', [CustodyMovementController::class, 'show'])->name('custody_returns.show');
 });
 

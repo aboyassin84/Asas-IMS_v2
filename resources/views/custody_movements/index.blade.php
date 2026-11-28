@@ -11,6 +11,7 @@
             <p>إرجاع، نقل عهدة، أو تلف. سند الإصدار يبقى كما هو.</p>
         </div>
         <div class="c-hero-actions">
+            <a href="{{ route('custody_damages.report') }}" class="btn btn-ghost">تقرير التوالف</a>
             <a href="{{ route('custody_returns.create') }}" class="btn btn-light">حركة جديدة</a>
         </div>
     </div>

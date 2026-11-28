@@ -70,13 +70,6 @@ class StockMovementPrintController extends Controller
             if ($showItems) {
                 $with = array_merge($with, [
                     'user:id,name',
-                    'purchaseInvoice:id,invoice_number,supplier_id',
-                    'purchaseInvoice.supplier:id,name',
-                    'saleInvoice:id,invoice_number',
-                    'dispatchNote:id,note_number,project_unit_id',
-                    'dispatchNote.projectUnit:id,unit_name',
-                    'dispatchReturnNote:id,return_number,project_unit_id',
-                    'dispatchReturnNote.projectUnit:id,unit_name',
                     'custody:id,custody_number',
                     'transfer:id,invoice_number',
                     'goodsReceipt:id,receipt_number,supplier_id',
@@ -116,9 +109,9 @@ class StockMovementPrintController extends Controller
             // فلتر وحدات المشروع
             if (!empty($projectUnitIds)) {
                 $query->where(function ($q) use ($projectUnitIds) {
-                    $q->whereHas('dispatchNote', fn($q) => $q->whereIn('project_unit_id', $projectUnitIds))
-                      ->orWhereHas('dispatchReturnNote', fn($q) => $q->whereIn('project_unit_id', $projectUnitIds))
-                      ->orWhereIn('project_unit_id', $projectUnitIds);
+                    $q->whereIn('project_unit_id', $projectUnitIds)
+                      ->orWhereHas('projectDispatch', fn($q) => $q->whereIn('project_unit_id', $projectUnitIds))
+                      ->orWhereHas('projectDispatchReturn', fn($q) => $q->whereIn('project_unit_id', $projectUnitIds));
                 });
             }
 
@@ -413,11 +406,7 @@ private function calculateStatistics($movements, $prices)
      */
     private function getReferenceNumber($movement)
     {
-        if ($movement->dispatchNote?->note_number) return $movement->dispatchNote->note_number;
-        if ($movement->dispatchReturnNote?->return_number) return $movement->dispatchReturnNote->return_number;
         if ($movement->custody?->custody_number) return $movement->custody->custody_number;
-        if ($movement->purchaseInvoice?->invoice_number) return $movement->purchaseInvoice->invoice_number;
-        if ($movement->saleInvoice?->invoice_number) return $movement->saleInvoice->invoice_number;
         if ($movement->transfer?->invoice_number) return $movement->transfer->invoice_number;
         if ($movement->goodsReceipt?->receipt_number) return $movement->goodsReceipt->receipt_number;
         if ($movement->purchaseOrder?->order_number) return $movement->purchaseOrder->order_number;
@@ -432,8 +421,6 @@ private function calculateStatistics($movements, $prices)
      */
     private function getProjectUnitName($movement)
     {
-        if ($movement->dispatchNote?->projectUnit?->unit_name) return $movement->dispatchNote->projectUnit->unit_name;
-        if ($movement->dispatchReturnNote?->projectUnit?->unit_name) return $movement->dispatchReturnNote->projectUnit->unit_name;
         if ($movement->projectUnit?->unit_name) return $movement->projectUnit->unit_name;
         return '—';
     }

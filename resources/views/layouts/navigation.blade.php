@@ -213,6 +213,11 @@
                 <i class="fas fa-undo-alt me-2 nav-ico ico-return"></i> حركات العهد
             </a>
         </li>
+        <li>
+            <a class="dropdown-item" href="{{ route('custody_damages.report') }}">
+                <i class="fas fa-unlink me-2 nav-ico ico-return"></i> تقرير توالف العهد
+            </a>
+        </li>
         @endcan
         @can('custody_statement.view')
         <li>
