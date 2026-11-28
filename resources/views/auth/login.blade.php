@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - منظومة المخازن والتوريدات</title>
+    <title>{{ trim((string) config('app.company_name', 'شركة أساس')) }} — منظومة المخازن والتوريدات</title>
+    @include('partials.social-meta')
+    <link rel="icon" href="{{ asset('img/logoo.png') }}" type="image/png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>

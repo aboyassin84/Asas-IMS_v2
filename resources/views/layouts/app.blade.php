@@ -8,7 +8,8 @@
     <meta http-equiv="Content-Language" content="{{ app()->getLocale() }}">
 
     <title>@yield('title', config('app.name', 'Laravel'))</title>
-    <link rel="icon" href="{{ asset('logo.png') }}" type="image/png">
+    @include('partials.social-meta')
+    <link rel="icon" href="{{ asset('img/logoo.png') }}" type="image/png">
 
 
     <!-- Fonts -->
