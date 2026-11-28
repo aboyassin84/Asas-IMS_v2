@@ -4,9 +4,11 @@ namespace App\Http\Controllers;
 
 use App\Models\Warehouse;
 use App\Models\Category;
+use App\Models\CustodyItem;
 use App\Models\WarehouseProductStock;
 use Illuminate\Http\Request;
 use App\Helpers\DecimalHelper;
+use Illuminate\Support\Facades\DB;
 
 class WarehouseProductStockController extends Controller
 {
@@ -46,6 +48,8 @@ class WarehouseProductStockController extends Controller
         'product.category', // تحميل علاقة الفئة مع المنتج
         'warehouse'
     ])->get();
+
+    $this->attachOpenCustodyQuantities($stocks, $userWarehouses->pluck('id'));
 
     if ($userWarehouses->isEmpty()) {
         return view('Products_Stock', compact('stocks', 'userWarehouses', 'categories'))
@@ -181,5 +185,42 @@ class WarehouseProductStockController extends Controller
 
         $warehouseProductStock->delete();
         return redirect()->route('warehouse_product_stocks.index')->with('success', 'تم حذف المخزون بنجاح');
+    }
+
+    private function attachOpenCustodyQuantities($stocks, $warehouseIds): void
+    {
+        if ($stocks->isEmpty()) {
+            return;
+        }
+
+        $remainingSql = 'custody_items.quantity - custody_items.returned_qty - custody_items.damaged_qty - custody_items.transferred_qty';
+
+        $rows = collect();
+        if (collect($warehouseIds)->filter()->isNotEmpty()) {
+            $rows = CustodyItem::query()
+                ->join('custodies', 'custodies.id', '=', 'custody_items.custody_id')
+                ->whereIn('custodies.warehouse_id', $warehouseIds)
+                ->select([
+                    'custodies.warehouse_id',
+                    'custody_items.product_id',
+                    DB::raw("SUM({$remainingSql}) as in_custody"),
+                ])
+                ->groupBy('custodies.warehouse_id', 'custody_items.product_id')
+                ->havingRaw("SUM({$remainingSql}) > 0.0001")
+                ->get();
+        }
+
+        $map = [];
+        foreach ($rows as $row) {
+            $map[(int) $row->warehouse_id][(int) $row->product_id] = (float) $row->in_custody;
+        }
+
+        foreach ($stocks as $stock) {
+            $onHand = (float) $stock->stock;
+            $inCustody = (float) ($map[(int) $stock->warehouse_id][(int) $stock->product_id] ?? 0);
+            $stock->on_hand = $onHand;
+            $stock->in_custody = $inCustody;
+            $stock->gross_stock = DecimalHelper::add($onHand, $inCustody);
+        }
     }
 }

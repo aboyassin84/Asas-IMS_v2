@@ -307,6 +307,16 @@
             color: #1a3a5c;
         }
 
+        .custody-hint {
+            display: block;
+            color: #dc2626;
+            font-size: 0.72rem;
+            font-weight: 700;
+            margin-top: 4px;
+            line-height: 1.35;
+            white-space: normal;
+        }
+
         /* =============================================
            إجمالي الرصيد
            ============================================= */
@@ -603,7 +613,7 @@
                             </thead>
                             <tbody>
                                 @php
-                                    $filteredStocks = $stocks->filter(fn($stock) => $stock->stock > 0.0);
+                                    $filteredStocks = $stocks->filter(fn($stock) => ($stock->gross_stock ?? $stock->stock) > 0.0);
                                     $groupedStocks = $filteredStocks->groupBy('product.name');
                                 @endphp
 
@@ -627,13 +637,21 @@
                                                 @foreach ($productStocks as $stock)
                                                     <div class="item">
                                                         <span class="name">{{ $stock->warehouse->name }}:</span>
-                                                        <span class="qty">{{ (float)$stock->stock }}</span>
+                                                        <span class="qty">{{ (float) ($stock->gross_stock ?? $stock->stock) }}</span>
                                                     </div>
+                                                    @include('partials.stock_custody_hint', [
+                                                        'onHand' => $stock->on_hand ?? $stock->stock,
+                                                        'inCustody' => $stock->in_custody ?? 0,
+                                                    ])
                                                 @endforeach
                                             </div>
                                         </td>
                                         <td>
-                                            <span class="total-stock">{{ floatval($productStocks->sum('stock')) }}</span>
+                                            <span class="total-stock">{{ floatval($productStocks->sum('gross_stock') ?: $productStocks->sum('stock')) }}</span>
+                                            @include('partials.stock_custody_hint', [
+                                                'onHand' => $productStocks->sum('on_hand') ?: $productStocks->sum('stock'),
+                                                'inCustody' => $productStocks->sum('in_custody'),
+                                            ])
                                         </td>
                                     </tr>
                                 @endforeach
@@ -678,12 +696,13 @@
                                         $category = $stock->product->category ?? null;
                                         $categoryName = $category ? $category->name : 'غير محدد';
                                         $unit = $stock->product->unit ?? 'غير محدد';
-                                        $stockQty = (float)$stock->stock;
+                                        $stockQty = (float) ($stock->gross_stock ?? $stock->stock);
+                                        $onHand = (float) ($stock->on_hand ?? $stock->stock);
                                         
                                         $stockColor = 'badge-stock';
-                                        if ($stockQty <= 0) {
+                                        if ($onHand <= 0) {
                                             $stockColor = 'badge-stock danger';
-                                        } elseif ($stockQty <= $stock->minimum_stock) {
+                                        } elseif ($onHand <= $stock->minimum_stock) {
                                             $stockColor = 'badge-stock warning';
                                         }
                                     @endphp
@@ -693,7 +712,13 @@
                                         <td><span class="product-name">{{ $stock->product->name }}</span></td>
                                         <td>{{ $unit }}</td>
                                         <td><span class="badge-warehouse">{{ $categoryName }}</span></td>
-                                        <td><span class="{{ $stockColor }}">{{ (float)$stock->stock }}</span></td>
+                                        <td>
+                                            <span class="{{ $stockColor }}">{{ $stockQty }}</span>
+                                            @include('partials.stock_custody_hint', [
+                                                'onHand' => $onHand,
+                                                'inCustody' => $stock->in_custody ?? 0,
+                                            ])
+                                        </td>
                                         <td>{{ floatval($stock->minimum_stock) }}</td>
                                         <td>{{ floatval($stock->last_incoming_stock) }}</td>
                                         <td>{{ floatval($stock->last_outgoing_stock) }}</td>
@@ -719,7 +744,7 @@
                         <div class="info">
                             <i class="fas fa-cubes me-1"></i>
                             <strong>إجمالي الرصيد:</strong> 
-                            {{ number_format($stocks->sum('stock'), 2) }}
+                            {{ number_format($stocks->sum('gross_stock') ?: $stocks->sum('stock'), 2) }}
                         </div>
                         <div class="info">
                             <i class="fas fa-clock me-1"></i>
@@ -758,7 +783,7 @@
                 </thead>
                 <tbody>
                     @php
-                        $filteredStocks = $stocks->filter(fn($stock) => $stock->stock > 0.0);
+                        $filteredStocks = $stocks->filter(fn($stock) => ($stock->gross_stock ?? $stock->stock) > 0.0);
                         $groupedStocks = $filteredStocks->groupBy('product.name');
                     @endphp
                     @foreach ($groupedStocks as $productName => $productStocks)
@@ -778,10 +803,19 @@
                             <td>{{ $categoryName }}</td>
                             <td>
                                 @foreach ($productStocks as $stock)
-                                    {{ $stock->warehouse->name }}: {{ (float)$stock->stock }}<br>
+                                    {{ $stock->warehouse->name }}: {{ (float) ($stock->gross_stock ?? $stock->stock) }}
+                                    @if(($stock->in_custody ?? 0) > 0.0001)
+                                        <br><span style="color:#dc2626;">الرصيد الحالي {{ (float) ($stock->on_hand ?? $stock->stock) }} و بالعهدة {{ (float) $stock->in_custody }}</span>
+                                    @endif
+                                    <br>
                                 @endforeach
                             </td>
-                            <td><strong>{{ floatval($productStocks->sum('stock')) }}</strong></td>
+                            <td>
+                                <strong>{{ floatval($productStocks->sum('gross_stock') ?: $productStocks->sum('stock')) }}</strong>
+                                @if($productStocks->sum('in_custody') > 0.0001)
+                                    <br><span style="color:#dc2626;">الرصيد الحالي {{ (float) ($productStocks->sum('on_hand') ?: $productStocks->sum('stock')) }} و بالعهدة {{ (float) $productStocks->sum('in_custody') }}</span>
+                                @endif
+                            </td>
                         </tr>
                     @endforeach
                 </tbody>
@@ -821,7 +855,12 @@
                             <td>{{ $stock->product->name }}</td>
                             <td>{{ $unit }}</td>
                             <td>{{ $categoryName }}</td>
-                            <td>{{ (float)$stock->stock }}</td>
+                            <td>
+                                {{ (float) ($stock->gross_stock ?? $stock->stock) }}
+                                @if(($stock->in_custody ?? 0) > 0.0001)
+                                    <br><span style="color:#dc2626;">الرصيد الحالي {{ (float) ($stock->on_hand ?? $stock->stock) }} و بالعهدة {{ (float) $stock->in_custody }}</span>
+                                @endif
+                            </td>
                             <td>{{ floatval($stock->minimum_stock) }}</td>
                             <td>{{ floatval($stock->last_incoming_stock) }}</td>
                             <td>{{ floatval($stock->last_outgoing_stock) }}</td>
