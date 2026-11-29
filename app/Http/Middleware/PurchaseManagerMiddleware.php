@@ -23,14 +23,14 @@ class PurchaseManagerMiddleware
 
             if ($user->role === 'purchase_manager') {
                 // التحقق من الـ URL
-                if (Str::contains($currentUrl, 'https://2metech.net/AlamerInvoices')) {
+                if (Str::contains($currentUrl, 'AlamerInvoices')) {
                     // السماح بالوصول إلى الروابط المتعلقة بالمشتريات
                     if (Str::startsWith($currentRoute, ['purchase_invoices', 'local_purchase_invoices']) ) {
                         return $next($request);
                     }
                     // توجيه إلى purchase_invoices.index إذا لم يكن الروت متعلقًا بالمشتريات
                     return redirect()->route('purchase_invoices.index')->with('error', 'ليس لديك صلاحية الوصول لهذه الصفحة');
-                } elseif (Str::contains($currentUrl, 'https://2metech.net/Alamer')) {
+                } elseif (Str::contains($currentUrl, '/Alamer')) {
                     // تسجيل الخروج فورًا إذا كان الـ URL هو Alamer
                     Auth::logout();
                     return redirect()->route('login')->with('error', 'تم تسجيل خروجك لأنك لا تملك صلاحية الوصول إلى هذا الموقع');
@@ -39,13 +39,13 @@ class PurchaseManagerMiddleware
                 return redirect()->route('purchase_invoices.index')->with('error', 'ليس لديك صلاحية الوصول لهذه الصفحة');
             } elseif ($user->role === 'employee') {
                 // التحقق من الـ URL
-                if (Str::contains($currentUrl, 'https://2metech.net/Alamer')) {
+                if (Str::contains($currentUrl, '/Alamer')) {
                     // منع الوصول إلى روابط المشتريات
                     if (Str::startsWith($currentRoute, ['purchase_invoices', 'local_purchase_invoices'])) {
                         return redirect()->route('dashboard')->with('error', 'ليس لديك صلاحية الوصول لهذه الصفحة');
                     }
                     return $next($request);
-                } elseif (Str::contains($currentUrl, 'https://2metech.net/AlamerInvoices')) {
+                } elseif (Str::contains($currentUrl, 'AlamerInvoices')) {
                     // تسجيل الخروج فورًا إذا كان الـ URL هو AlamerInvoices
                     Auth::logout();
                     return redirect()->route('login')->with('error', 'تم تسجيل خروجك لأنك لا تملك صلاحية الوصول  ');

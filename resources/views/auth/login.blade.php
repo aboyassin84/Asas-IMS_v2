@@ -216,6 +216,30 @@
 
         .field-error { margin-top: 6px; color: var(--danger); font-size: 12.5px; }
 
+        .remember {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin: 4px 0 6px;
+            user-select: none;
+        }
+
+        .remember input {
+            width: 18px;
+            height: 18px;
+            accent-color: var(--gold);
+            cursor: pointer;
+            flex: none;
+        }
+
+        .remember label {
+            margin: 0;
+            font-size: 14px;
+            font-weight: 600;
+            color: #d3d9e0;
+            cursor: pointer;
+        }
+
         .caps-hint { display: none; margin-top: 6px; color: var(--gold); font-size: 12.5px; }
         .caps-hint.on { display: block; }
 
@@ -244,6 +268,15 @@
         .btn:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
         .btn[disabled] { filter: saturate(.7); cursor: progress; }
 
+        .copyright {
+            margin-top: 26px;
+            padding-top: 18px;
+            border-top: 1px solid var(--line);
+            text-align: center;
+            font-size: 13px;
+            color: var(--muted);
+        }
+
         .spinner {
             display: none;
             width: 18px;
@@ -255,18 +288,6 @@
         }
         .btn.loading .spinner { display: inline-block; }
         @keyframes spin { to { transform: rotate(360deg); } }
-
-        .producer {
-            margin-top: 26px;
-            padding-top: 18px;
-            border-top: 1px solid var(--line);
-            text-align: center;
-            font-size: 13px;
-            color: var(--muted);
-        }
-
-        .producer a { color: var(--gold); font-weight: 700; text-decoration: none; }
-        .producer a:hover { text-decoration: underline; }
 
         @media (max-width: 480px) {
             body { padding: 16px; }
@@ -332,15 +353,20 @@
                 @error('password') <div class="field-error">{{ $message }}</div> @enderror
             </div>
 
+            <div class="remember">
+                <input type="checkbox" name="remember" id="remember" value="1" {{ old('remember') ? 'checked' : '' }}>
+                <label for="remember">تذكرني</label>
+            </div>
+
             <button type="submit" class="btn" id="submitBtn">
                 <span class="spinner" aria-hidden="true"></span>
                 <span id="btnText">تسجيل الدخول</span>
             </button>
         </form>
 
-        <div class="producer">
-            منظومة برمجية مقدمة من
-            <a href="https://www.2metech.net" target="_blank" rel="noopener">شركة 2ME للحلول التقنية</a>
+        <div class="copyright">
+            جميع الحقوق محفوظة &copy; {{ date('Y') }}
+            {{ trim((string) config('app.company_name', 'شركة أساس')) }}
         </div>
     </main>
 
