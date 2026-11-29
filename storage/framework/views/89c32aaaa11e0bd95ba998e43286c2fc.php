@@ -3,7 +3,9 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>تسجيل الدخول - منظومة المخازن والتوريدات</title>
+    <title><?php echo e(trim((string) config('app.company_name', 'شركة أساس'))); ?> — منظومة المخازن والتوريدات</title>
+    <?php echo $__env->make('partials.social-meta', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <link rel="icon" href="<?php echo e(asset('img/logoo.png')); ?>" type="image/png">
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -406,4 +408,4 @@ unset($__errorArgs, $__bag); ?>
 </script>
 </body>
 </html>
-<?php /**PATH D:\projects\Asas\Asas-IMS_v2\resources\views/auth/login.blade.php ENDPATH**/ ?>
+<?php /**PATH E:\Asas\Asas-IMS_v2\resources\views/auth/login.blade.php ENDPATH**/ ?>

@@ -15,6 +15,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->web(append: [
             \App\Http\Middleware\SetLocale::class,
             \App\Http\Middleware\CheckUserStatus::class,
+            \App\Http\Middleware\ImpersonationReadOnly::class,
             \App\Http\Middleware\EnforceRoutePermission::class,
         ]);
 
@@ -24,6 +25,7 @@ return Application::configure(basePath: dirname(__DIR__))
         $middleware->alias([
             'permission' => \App\Http\Middleware\PermissionMiddleware::class,
             'guest' => \App\Http\Middleware\RedirectIfAuthenticated::class,
+            'impersonation.readonly' => \App\Http\Middleware\ImpersonationReadOnly::class,
         ]);
     })
     ->withExceptions(function (Exceptions $exceptions): void {

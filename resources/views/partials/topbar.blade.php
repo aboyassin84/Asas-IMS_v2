@@ -17,6 +17,15 @@
     </div>
     <div class="tb-end">
         @auth
+            @if (!empty($impersonating))
+                <form method="POST" action="{{ route('impersonation.stop') }}" class="m-0" data-impersonation-exit="1">
+                    @csrf
+                    <button type="submit" class="tb-logout" title="إنهاء التقمص" style="background:#f59e0b;color:#1a2029;">
+                        <i class="fas fa-right-left"></i>
+                        <span>إنهاء التقمص</span>
+                    </button>
+                </form>
+            @endif
             <form method="POST" action="{{ route('logout') }}" class="m-0">
                 @csrf
                 <button type="submit" class="tb-logout" title="تسجيل الخروج">

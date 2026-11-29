@@ -17,6 +17,15 @@
     </div>
     <div class="tb-end">
         <?php if(auth()->guard()->check()): ?>
+            <?php if(!empty($impersonating)): ?>
+                <form method="POST" action="<?php echo e(route('impersonation.stop')); ?>" class="m-0" data-impersonation-exit="1">
+                    <?php echo csrf_field(); ?>
+                    <button type="submit" class="tb-logout" title="إنهاء التقمص" style="background:#f59e0b;color:#1a2029;">
+                        <i class="fas fa-right-left"></i>
+                        <span>إنهاء التقمص</span>
+                    </button>
+                </form>
+            <?php endif; ?>
             <form method="POST" action="<?php echo e(route('logout')); ?>" class="m-0">
                 <?php echo csrf_field(); ?>
                 <button type="submit" class="tb-logout" title="تسجيل الخروج">
@@ -27,4 +36,4 @@
         <?php endif; ?>
     </div>
 </header>
-<?php /**PATH D:\projects\Asas\Asas-IMS_v2\resources\views/partials/topbar.blade.php ENDPATH**/ ?>
+<?php /**PATH E:\Asas\Asas-IMS_v2\resources\views/partials/topbar.blade.php ENDPATH**/ ?>

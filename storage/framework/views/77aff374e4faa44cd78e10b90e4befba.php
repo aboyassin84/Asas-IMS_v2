@@ -18,4 +18,4 @@
         display: none !important;
     }
 }
-</style><?php /**PATH D:\projects\Asas\Asas-IMS_v2\resources\views/layouts/footer.blade.php ENDPATH**/ ?>
+</style><?php /**PATH E:\Asas\Asas-IMS_v2\resources\views/layouts/footer.blade.php ENDPATH**/ ?>

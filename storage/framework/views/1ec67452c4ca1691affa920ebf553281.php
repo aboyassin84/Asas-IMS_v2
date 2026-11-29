@@ -8,12 +8,13 @@
     <meta http-equiv="Content-Language" content="<?php echo e(app()->getLocale()); ?>">
 
     <title><?php echo $__env->yieldContent('title', config('app.name', 'Laravel')); ?></title>
-    <link rel="icon" href="<?php echo e(asset('logo.png')); ?>" type="image/png">
+    <?php echo $__env->make('partials.social-meta', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
+    <link rel="icon" href="<?php echo e(asset('img/logoo.png')); ?>" type="image/png">
 
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS Libraries -->
     <link
@@ -28,8 +29,6 @@
     <!-- Favicon -->
     <link rel="icon" type="image/x-icon" href="<?php echo e(asset('favicon.ico')); ?>">
 
-    <!-- App Styles -->
-    <!--<?php echo app('Illuminate\Foundation\Vite')(['resources/css/' . (app()->getLocale() === 'ar' ? 'rtl' : 'ltr') . '.css']); ?>-->
 
     <link rel="stylesheet" href="<?php echo e(asset('/assets/css/rtl.css')); ?>">
     <link rel="stylesheet" href="<?php echo e(asset('assets/css/app-shell.css')); ?>?v=<?php echo e(@filemtime(public_path('assets/css/app-shell.css'))); ?>">
@@ -41,7 +40,7 @@
     </script>
 </head>
 
-<body class="app-body d-flex flex-column min-vh-100">
+<body class="app-body d-flex flex-column min-vh-100 <?php echo e(!empty($impersonating) ? 'is-impersonating' : ''); ?>">
     <div class="flex-grow-1 bg-gray-100">
         
         <?php echo $__env->make('layouts.navigation', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
@@ -427,9 +426,30 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
+
+        <?php if(!empty($impersonating)): ?>
+        $(document).ajaxSend(function (event, xhr, settings) {
+            var method = (settings.type || 'GET').toUpperCase();
+            var url = settings.url || '';
+            if (['POST', 'PUT', 'PATCH', 'DELETE'].indexOf(method) === -1) {
+                return;
+            }
+            if (url.indexOf('/impersonation/stop') !== -1) {
+                return;
+            }
+            if ((settings.data && String(settings.data).indexOf('draw=') !== -1)) {
+                return;
+            }
+            xhr.abort();
+            if (window.toastr) {
+                toastr.warning('وضع التقمص للعرض فقط. لا يمكن تنفيذ هذا الإجراء.');
+            }
+        });
+        <?php endif; ?>
     </script>
+    <?php echo $__env->make('partials.impersonation-banner', array_diff_key(get_defined_vars(), ['__data' => 1, '__path' => 1]))->render(); ?>
 
 </body>
 
 </html>
-<?php /**PATH D:\projects\Asas\Asas-IMS_v2\resources\views/layouts/app.blade.php ENDPATH**/ ?>
+<?php /**PATH E:\Asas\Asas-IMS_v2\resources\views/layouts/app.blade.php ENDPATH**/ ?>

@@ -14,7 +14,7 @@
 
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.bunny.net">
-    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 
     <!-- CSS Libraries -->
     <link
@@ -40,7 +40,7 @@
     </script>
 </head>
 
-<body class="app-body d-flex flex-column min-vh-100">
+<body class="app-body d-flex flex-column min-vh-100 {{ !empty($impersonating) ? 'is-impersonating' : '' }}">
     <div class="flex-grow-1 bg-gray-100">
         
         @include('layouts.navigation')
@@ -426,7 +426,28 @@
                 'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
             }
         });
+
+        @if(!empty($impersonating))
+        $(document).ajaxSend(function (event, xhr, settings) {
+            var method = (settings.type || 'GET').toUpperCase();
+            var url = settings.url || '';
+            if (['POST', 'PUT', 'PATCH', 'DELETE'].indexOf(method) === -1) {
+                return;
+            }
+            if (url.indexOf('/impersonation/stop') !== -1) {
+                return;
+            }
+            if ((settings.data && String(settings.data).indexOf('draw=') !== -1)) {
+                return;
+            }
+            xhr.abort();
+            if (window.toastr) {
+                toastr.warning('وضع التقمص للعرض فقط. لا يمكن تنفيذ هذا الإجراء.');
+            }
+        });
+        @endif
     </script>
+    @include('partials.impersonation-banner')
 
 </body>
 

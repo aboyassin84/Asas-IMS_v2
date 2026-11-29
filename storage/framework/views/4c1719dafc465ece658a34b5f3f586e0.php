@@ -23,4 +23,4 @@
     </ul>
     <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
 </div>
-<?php endif; ?><?php /**PATH D:\projects\Asas\Asas-IMS_v2\resources\views/partials/alerts.blade.php ENDPATH**/ ?>
+<?php endif; ?><?php /**PATH E:\Asas\Asas-IMS_v2\resources\views/partials/alerts.blade.php ENDPATH**/ ?>

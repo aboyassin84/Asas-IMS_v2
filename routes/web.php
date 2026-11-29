@@ -35,6 +35,8 @@ use App\Http\Controllers\BalanceMigrationController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\ProductPriceFixController;
 use App\Http\Controllers\StockMovementPrintController;
+use App\Http\Controllers\ImpersonationController;
+use App\Http\Controllers\ScaffoldController;
 
 
 
@@ -695,6 +697,28 @@ Route::middleware('permission:إضافة العهد')->group(function () {
     Route::get('/custodies/{custody}/print', [CustodyController::class, 'print'])
         ->name('custodies.print');
     Route::resource('custodies', CustodyController::class)->except(['edit', 'update', 'destroy']);
+});
+
+Route::get('/impersonation', [ImpersonationController::class, 'index'])->name('impersonation.index');
+Route::post('/impersonation/stop', [ImpersonationController::class, 'stop'])->name('impersonation.stop');
+Route::post('/impersonation/{user}', [ImpersonationController::class, 'start'])->name('impersonation.start');
+
+Route::middleware('permission:إدارة السقالات')->group(function () {
+    Route::get('/scaffolds', [ScaffoldController::class, 'index'])->name('scaffolds.index');
+    Route::post('/scaffolds', [ScaffoldController::class, 'store'])->name('scaffolds.store');
+    Route::put('/scaffolds/{id}', [ScaffoldController::class, 'update'])->name('scaffolds.update');
+    Route::delete('/scaffolds/{id}', [ScaffoldController::class, 'destroy'])->name('scaffolds.destroy');
+    Route::post('/scaffolds/update-balance', [ScaffoldController::class, 'updateBalance'])->name('scaffolds.update-balance');
+    Route::post('/scaffolds/transfer', [ScaffoldController::class, 'transfer'])->name('scaffolds.transfer');
+    Route::get('/scaffolds/get-balance/{scaffoldId}/{warehouseId}', [ScaffoldController::class, 'getBalance'])->name('scaffolds.get-balance');
+    Route::get('/scaffolds/report', [ScaffoldController::class, 'report'])->name('scaffolds.report');
+    Route::get('/scaffolds/report-with-assemblies', [ScaffoldController::class, 'reportWithAssemblies'])->name('scaffolds.report.assemblies');
+    Route::get('/scaffolds/assemblies', [ScaffoldController::class, 'assembliesIndex'])->name('scaffolds.assemblies.index');
+    Route::post('/scaffolds/assemblies/store', [ScaffoldController::class, 'assembliesStore'])->name('scaffolds.assemblies.store');
+    Route::put('/scaffolds/assemblies/update/{id}', [ScaffoldController::class, 'assembliesUpdate'])->name('scaffolds.assemblies.update');
+    Route::delete('/scaffolds/assemblies/delete/{id}', [ScaffoldController::class, 'assembliesDestroy'])->name('scaffolds.assemblies.destroy');
+    Route::get('/scaffolds/assemblies/{id}/json', [ScaffoldController::class, 'getAssemblyJson'])->name('scaffolds.assemblies.json');
+    Route::get('/scaffolds/{id}/movements', [ScaffoldController::class, 'movements'])->name('scaffolds.movements');
 });
 
 Route::middleware('permission:استرجاع العهد')->group(function () {

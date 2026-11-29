@@ -214,6 +214,11 @@
                 <i class="fas fa-undo-alt me-2 nav-ico ico-return"></i> حركات العهد
             </a>
         </li>
+        <li>
+            <a class="dropdown-item" href="<?php echo e(route('custody_damages.report')); ?>">
+                <i class="fas fa-unlink me-2 nav-ico ico-return"></i> تقرير توالف العهد
+            </a>
+        </li>
         <?php endif; ?>
         <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('custody_statement.view')): ?>
         <li>
@@ -340,6 +345,37 @@
                     <i class="fas fa-clipboard-list me-2 nav-ico ico-doc"></i> إدارة متطلبات المشروع
                 </a></li>
                 <?php endif; ?>
+            </ul>
+        </li>
+        <?php endif; ?>
+
+        <?php if (app(\Illuminate\Contracts\Auth\Access\Gate::class)->check('scaffolds.view')): ?>
+        <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle click-only-dropdown <?php echo e(Route::is('scaffolds.*') ? 'active' : ''); ?>" href="#" id="scaffoldsDropdown" role="button" aria-expanded="false">
+                <i class="fas fa-helmet-safety me-2 nav-ico ico-scaffold"></i>
+                <span class="sidebar-text">السقالات</span>
+            </a>
+            <ul class="dropdown-menu" aria-labelledby="scaffoldsDropdown">
+                <li>
+                    <a class="dropdown-item <?php echo e(Route::is('scaffolds.index') ? 'active' : ''); ?>" href="<?php echo e(route('scaffolds.index')); ?>">
+                        <i class="fas fa-layer-group me-2 nav-ico ico-scaffold"></i> أرصدة السقالات
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item <?php echo e(Route::is('scaffolds.assemblies.index') ? 'active' : ''); ?>" href="<?php echo e(route('scaffolds.assemblies.index')); ?>">
+                        <i class="fas fa-object-group me-2 nav-ico ico-scaffold"></i> التركيبات
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item <?php echo e(Route::is('scaffolds.report') ? 'active' : ''); ?>" href="<?php echo e(route('scaffolds.report')); ?>">
+                        <i class="fas fa-chart-bar me-2 nav-ico ico-report"></i> تقرير الأرصدة
+                    </a>
+                </li>
+                <li>
+                    <a class="dropdown-item <?php echo e(Route::is('scaffolds.report.assemblies') ? 'active' : ''); ?>" href="<?php echo e(route('scaffolds.report.assemblies')); ?>">
+                        <i class="fas fa-cubes me-2 nav-ico ico-report"></i> تقرير التركيبات
+                    </a>
+                </li>
             </ul>
         </li>
         <?php endif; ?>
@@ -536,8 +572,20 @@
                     <li><a class="dropdown-item" href="<?php echo e(route('users.index')); ?>">
                         <i class="fas fa-users-cog me-2 nav-ico ico-people"></i> إدارة المستخدمين
                     </a></li>
-                <li>
                        <?php endif; ?>
+                <?php
+                    $canImpersonate = empty($impersonating) && auth()->check() && (
+                        auth()->user()->can('users.view')
+                        || auth()->user()->can('permissions.view')
+                        || auth()->user()->can('منظومة')
+                    );
+                ?>
+                <?php if($canImpersonate): ?>
+                    <li><a class="dropdown-item" href="<?php echo e(route('impersonation.index')); ?>">
+                        <i class="fas fa-user-secret me-2 nav-ico ico-people"></i> تقمص حساب
+                    </a></li>
+                <?php endif; ?>
+                <li>
                     <form method="POST" action="<?php echo e(route('logout')); ?>" id="logoutForm">
                         <?php echo csrf_field(); ?>
                         <a class="dropdown-item" href="#" onclick="event.preventDefault(); document.getElementById('logoutForm').submit();">
@@ -591,7 +639,7 @@
         z-index: 999;
         overflow-y: auto;
         box-shadow: -2px 0 8px rgba(0, 0, 0, 0.15);
-        font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+        font-family: 'Cairo', sans-serif;
     }
 
     .sidebar.collapsed {
@@ -696,21 +744,43 @@
         margin-bottom: 4px;
         transition: all 0.2s ease;
         font-size: 16px;
-        font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+        font-family: 'Cairo', sans-serif;
     }
 
     .sidebar-nav .nav-link:hover,
-    .sidebar-nav .nav-link.active {
-        background: linear-gradient(90deg, rgba(212, 168, 86, 0.08), rgba(212, 168, 86, 0.22));
-        color: #fff;
-        font-weight: 700;
+    .sidebar-nav .nav-link.active,
+    .sidebar-nav .nav-link.dropdown-toggle.open,
+    .sidebar-nav .nav-link.dropdown-toggle[aria-expanded="true"],
+    .sidebar-nav .nav-item.dropdown:has(> .dropdown-menu.show) > .nav-link {
+        background: linear-gradient(90deg, rgba(212, 168, 86, 0.14), rgba(212, 168, 86, 0.32));
+        color: #f0d39a;
+        font-weight: 800;
         box-shadow: inset -3px 0 0 #d4a856;
     }
 
     .sidebar-nav .nav-link:hover i,
-    .sidebar-nav .nav-link.active i {
+    .sidebar-nav .nav-link.active i,
+    .sidebar-nav .nav-link.dropdown-toggle.open i,
+    .sidebar-nav .nav-link.dropdown-toggle[aria-expanded="true"] i,
+    .sidebar-nav .nav-item.dropdown:has(> .dropdown-menu.show) > .nav-link i {
         transform: scale(1.18);
         filter: brightness(1.25) drop-shadow(0 0 4px currentColor);
+        color: #d4a856;
+    }
+
+    .sidebar-nav > .nav-item > .nav-link.dropdown-toggle::after {
+        margin-right: auto;
+        margin-left: 6px;
+        transition: transform .2s ease;
+        opacity: .75;
+    }
+
+    .sidebar-nav > .nav-item > .nav-link.dropdown-toggle.open::after,
+    .sidebar-nav > .nav-item > .nav-link.dropdown-toggle[aria-expanded="true"]::after,
+    .sidebar-nav .nav-item.dropdown:has(> .dropdown-menu.show) > .nav-link.dropdown-toggle::after {
+        transform: rotate(-180deg);
+        opacity: 1;
+        filter: brightness(1.2);
     }
 
     /* تنسيق الأيقونات - حجم وتنسيق موحد */
@@ -756,7 +826,7 @@
         color: #fffefe;
         font-size: 16px;
         transition: all 0.2s ease;
-        font-family: 'Tajawal', 'Noto Sans Arabic', sans-serif;
+        font-family: 'Cairo', sans-serif;
         text-shadow:
             1px 1px 2px rgba(0, 0, 0, 2),
             -1px 1px 2px rgba(0, 0, 0, 2),
@@ -812,6 +882,7 @@
     .ico-logout { color: #ef9a9a; }
     .ico-price { color: #ffd54f; }
     .ico-dormant { color: #bcaaa4; }
+    .ico-scaffold { color: #cbd5e1; }
 
     /* تنسيق القوائم الفرعية - كما هو */
     .dropdown-submenu {
@@ -1048,8 +1119,9 @@
             sidebar.querySelectorAll('.dropdown-submenu.show-submenu').forEach(function (sub) {
                 sub.classList.remove('show-submenu');
             });
-            sidebar.querySelectorAll('.click-only-dropdown[aria-expanded="true"]').forEach(function (toggle) {
+            sidebar.querySelectorAll('.click-only-dropdown[aria-expanded="true"], .click-only-dropdown.open').forEach(function (toggle) {
                 toggle.setAttribute('aria-expanded', 'false');
+                toggle.classList.remove('open');
             });
         }
 
@@ -1065,7 +1137,7 @@
             const toggle = item.querySelector(':scope > .click-only-dropdown');
             if (menu) menu.classList.add('show');
             if (toggle) {
-                toggle.classList.add('active');
+                toggle.classList.add('active', 'open');
                 toggle.setAttribute('aria-expanded', 'true');
             }
         }
@@ -1100,7 +1172,6 @@
                 const dropdownMenu = this.nextElementSibling;
                 const isCurrentlyOpen = dropdownMenu.classList.contains('show');
 
-                // إغلاق جميع القوائم الرئيسية الأخرى
                 document.querySelectorAll('.sidebar-nav > .nav-item > .dropdown-menu.show')
                     .forEach(menu => {
                         if (menu !== dropdownMenu) {
@@ -1108,10 +1179,17 @@
                             menu.querySelectorAll('.dropdown-submenu').forEach(sub => {
                                 sub.classList.remove('show-submenu');
                             });
+                            const otherToggle = menu.previousElementSibling;
+                            if (otherToggle) {
+                                otherToggle.classList.remove('open');
+                                otherToggle.setAttribute('aria-expanded', 'false');
+                            }
                         }
                     });
 
                 dropdownMenu.classList.toggle('show', !isCurrentlyOpen);
+                this.classList.toggle('open', !isCurrentlyOpen);
+                this.setAttribute('aria-expanded', !isCurrentlyOpen ? 'true' : 'false');
             });
         });
 
@@ -1208,4 +1286,4 @@
             });
         }
     });
-</script><?php /**PATH D:\projects\Asas\Asas-IMS_v2\resources\views/layouts/navigation.blade.php ENDPATH**/ ?>
+</script><?php /**PATH E:\Asas\Asas-IMS_v2\resources\views/layouts/navigation.blade.php ENDPATH**/ ?>

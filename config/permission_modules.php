@@ -46,6 +46,7 @@ return [
         'profile.edit', 'profile.update', 'profile.destroy',
         'password.*', 'verification.*',
         'sanctum.csrf-cookie', 'get.project.units',
+        'impersonation.*',
     ],
 
     'modules' => [
@@ -161,6 +162,13 @@ return [
             'label' => 'متطلبات المشروع', 'group' => 'المخزون',
             'actions' => ['create', 'update'],
             'controllers' => ['ProjectRequirementsController'],
+        ],
+        'scaffolds' => [
+            'label' => 'إدارة السقالات', 'group' => 'المخزون',
+            'actions' => ['create', 'update'],
+            'controllers' => ['ScaffoldController'],
+            'routes' => ['scaffolds.*'],
+            'legacy' => ['إدارة السقالات' => 'view'],
         ],
         'damaged_items' => [
             'label' => 'التالف', 'group' => 'المخزون',

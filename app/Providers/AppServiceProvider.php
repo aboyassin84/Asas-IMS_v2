@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Gate;
 use App\Models\User;
 use App\Support\Permissions\PermissionRegistry;
+use App\Support\Impersonation;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -31,6 +32,12 @@ class AppServiceProvider extends ServiceProvider
         Product::observe(ProductObserver::class);
         App::setLocale(config('app.locale'));
         Schema::defaultStringLength(191);
+
+        View::composer('*', function ($view) {
+            $impersonating = !app()->runningInConsole() && Impersonation::active();
+            $view->with('impersonating', $impersonating);
+            $view->with('impersonatorName', $impersonating ? Impersonation::actorName() : null);
+        });
 
         View::composer(['layouts.navigation', 'reports.stock_report'], function ($view) {
             $counts = [
