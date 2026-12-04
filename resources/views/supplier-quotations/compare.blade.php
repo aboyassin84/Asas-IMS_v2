@@ -466,7 +466,7 @@
                         </div>
                         <div class="card-body">
                             <div class="d-grid gap-2">
-                                @can('إضافة')
+                                @can('quotations.create')
                                     <a href="{{ route('supplier-quotations.index', $quotation->id) }}"
                                        class="btn btn-primary">
                                         <i class="fas fa-edit me-2"></i> تعديل العروض

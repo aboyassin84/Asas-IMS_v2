@@ -63,9 +63,9 @@ Route::middleware(['auth'])->group(function () {
     |-----------------------
     */
     Route::resource('suppliers', SupplierController::class)
-        ->middleware('permission:إضافة الموردين|إدارة الموردين');
+        ->middleware('permission:suppliers.view');
         Route::get('reports', [SupplierController::class, 'reports'])->name('reports')
-        ->middleware('permission:إضافة الموردين|إدارة الموردين');
+        ->middleware('permission:suppliers.view');
 
 
  /*
@@ -78,13 +78,13 @@ Route::middleware(['auth'])->group(function () {
   // ✅ صفحة مركزية لعرض كل التغييرات
     Route::get('/products/history', [ProductController::class, 'historyIndex'])
         ->name('products.history.index')
-        ->middleware('permission:مدير المخزن');
+        ->middleware('permission:products.view');
     
     
     Route::get('/products/price-report', [ProductController::class, 'priceReport'])->name('products.price.report')
-        ->middleware('permission:مقارنة سعر التكلفة');
+        ->middleware('permission:price_compare.view');
 
-Route::middleware('permission:إضافة الأصناف')->group(function () {
+Route::middleware('permission:products.view')->group(function () {
     Route::resource('products', ProductController::class);
     Route::get('/product-calculator', [ProductController::class, 'calculator'])->name('product.calculator');
     Route::post('/products/suggest-barcode', [ProductController::class, 'suggestBarcode'])->name('products.suggestBarcode');
@@ -96,7 +96,7 @@ Route::middleware('permission:إضافة الأصناف')->group(function () {
 
 
 
-Route::middleware('permission:مدير المخزن')->group(function () {
+Route::middleware('permission:price_fix.update')->group(function () {
     Route::get('/fix-product-price', [ProductPriceFixController::class, 'index'])->name('fix.product.price');
     Route::post('/fix-product-price', [ProductPriceFixController::class, 'update'])->name('fix.product.price.update');
     Route::get('/fix-product-price/{productId}/data', [ProductPriceFixController::class, 'getProductData']);
@@ -105,10 +105,10 @@ Route::middleware('permission:مدير المخزن')->group(function () {
 
 // ✅ صفحة عرض فواتير الشراء فقط (الجديدة)
 Route::get('/product-invoices', [ProductPriceFixController::class, 'invoices'])->name('product.invoices')
-    ->middleware('permission:حركة مشتريات الصنف');
+    ->middleware('permission:product_invoices.view');
 
 Route::get('/price-change-report', [ProductPriceFixController::class, 'priceChangeReport'])->name('price.change.report')
-    ->middleware('permission:تقرير تغير أسعار الشراء');
+    ->middleware('permission:price_changes.view');
 
     /*
 |--------------------------------------------------------------------------
@@ -137,7 +137,7 @@ Route::get('/price-change-report', [ProductPriceFixController::class, 'priceChan
     // ============================
 // إدارة الصلاحيات
 // ============================
-Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () {
+Route::middleware(['auth', 'permission:permissions.view'])->group(function () {
     // صفحة الصلاحيات الرئيسية
     Route::get('/permissions', [PermissionController::class, 'index'])->name('permissions.index');
     
@@ -153,7 +153,7 @@ Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () 
     | إدارة النشط وغير نشط
     |-----------------------
     */
-    Route::middleware('permission:مدير المخزن')->group(function () {
+    Route::middleware('permission:users.view')->group(function () {
         Route::get('/users', [UserController::class, 'index'])->name('users.index');
         Route::post('/users/{id}/status', [UserController::class, 'updateStatus'])->name('users.updateStatus');
     });
@@ -164,7 +164,7 @@ Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () 
     |-----------------------
     */
     Route::resource('categories', CategoryController::class)
-        ->middleware('permission:إضافة الفئات');
+        ->middleware('permission:categories.view');
 
     /*
     |-----------------------
@@ -172,7 +172,7 @@ Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () 
     |-----------------------
     */
     Route::resource('composite_products', ProductComponentController::class)
-        ->middleware('permission:إضافة الأصناف');
+        ->middleware('permission:products.view');
 
     /*
     |-----------------------
@@ -180,7 +180,7 @@ Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () 
     |-----------------------
     */
     Route::resource('warehouses', WarehouseController::class)
-        ->middleware('permission:إضافة المخازن');
+        ->middleware('permission:warehouses.view');
     /*
     |-----------------------
     | إدارة وحدات المشاريع
@@ -189,7 +189,7 @@ Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () 
 
 
     Route::resource('project_units', ProjectUnitController::class)
-        ->middleware('permission:إضافة المخازن');
+        ->middleware('permission:warehouses.view');
 
 /*
 |-----------------------
@@ -198,7 +198,7 @@ Route::middleware(['auth', 'permission:الصلاحيات'])->group(function () 
 */
 
 // ===== Resource Controller =====
-Route::middleware('permission:الحركات المخزنية')->group(function () {
+Route::middleware('permission:stock_movements.view')->group(function () {
     Route::resource('stock_movements', StockMovementController::class);
     Route::get('/initial_balance', [StockMovementController::class, 'initialBalance'])
         ->name('stock_movements.initial_balance');
@@ -220,7 +220,7 @@ Route::middleware('permission:الحركات المخزنية')->group(function 
 });
 
 Route::get('/get-products/{warehouse_id}/{category_id?}', [StockMovementController::class, 'getProducts'])
-    ->middleware('permission:الحركات المخزنية|إدارة طلب المواد|أذن صرف خامات|إضافة العهد|طلبات التحويل|التحويل بين المخازن')
+    ->middleware('permission:stock_movements.view')
     ->name('get.products');
 
     /*
@@ -229,7 +229,7 @@ Route::get('/get-products/{warehouse_id}/{category_id?}', [StockMovementControll
     |-----------------------
     */
     Route::resource('products_stock', WarehouseProductStockController::class)
-        ->middleware('permission:رصيد المخازن');
+        ->middleware('permission:product_stocks.view');
     Route::get('/get-stock/{warehouse_id}/{product_id}', function ($warehouse_id, $product_id) {
         $userWarehouseIds = auth()->user()->warehouses->pluck('id');
         if (!$userWarehouseIds->contains((int) $warehouse_id)) {
@@ -239,7 +239,7 @@ Route::get('/get-products/{warehouse_id}/{category_id?}', [StockMovementControll
             ->where('product_id', $product_id)
             ->value('stock') ?? 0;
         return response()->json(['stock' => $stock]);
-    })->middleware('permission:رصيد المخازن|الحركات المخزنية|إدارة طلب المواد|طلبات التحويل|التحويل بين المخازن|إضافة العهد|أذن صرف خامات');
+    })->middleware('permission:product_stocks.view');
 
     /*
     |-----------------------
@@ -256,7 +256,7 @@ Route::get('/get-products/{warehouse_id}/{category_id?}', [StockMovementControll
 
 
     Route::resource('user_warehouses', UserWarehouseController::class)->only(['index', 'edit', 'update'])
-        ->middleware('permission:مدير المخزن');
+        ->middleware('permission:users.update');
     /*
     |-----------------------
     | إدارة التقارير
@@ -265,11 +265,11 @@ Route::get('/get-products/{warehouse_id}/{category_id?}', [StockMovementControll
     
     
     Route::get('/reports/purchase-dispatch', [GeneralReportController::class, 'purchaseDispatchReport'])->name('reports.purchase_dispatch')
-        ->middleware('permission:تقرير عام');
+        ->middleware('permission:purchase_dispatch_report.view');
 Route::post('/reports/fetch-purchase-dispatch-data', [GeneralReportController::class, 'fetchPurchaseDispatchData'])->name('fetch_purchase_dispatch_data')
-        ->middleware('permission:تقرير عام');
+        ->middleware('permission:purchase_dispatch_report.view');
   Route::get('/project-units/{warehouse_id}', [GeneralReportController::class, 'getProjectUnits'])->name('get.project.units')
-        ->middleware('permission:إدارة طلب المواد|أذن صرف خامات|مرتجع صرف خامات|تحويل بين الوحدات|إضافة العهد|تقرير عام');
+        ->middleware('permission:purchase_requests.view');
 // إضافة هذا المسار الجديد
 Route::get('products/by-category', function (Request $request) {
     $categoryId = $request->input('category_id');
@@ -310,7 +310,7 @@ Route::get('products/by-category', function (Request $request) {
     // تقرير الرواكد
 Route::get('/dormant-products-report', [DashboardController::class, 'dormantReport'])
     ->name('dormant_products.report')
-    ->middleware('permission:إدارة الرواكد');
+    ->middleware('permission:dormant_products.view');
 
 
     
@@ -319,7 +319,7 @@ Route::get('/dormant-products-report', [DashboardController::class, 'dormantRepo
     
 // ==================== إذونات صرف المشاريع (Project Dispatches) ====================
 
-Route::prefix('project-dispatches')->name('project-dispatches.')->middleware(['auth', 'permission:أذن صرف خامات'])->group(function () {
+Route::prefix('project-dispatches')->name('project-dispatches.')->middleware(['auth', 'permission:project_dispatches.view'])->group(function () {
 
     // عرض قائمة إذونات الصرف
     Route::get('/', [ProjectDispatchController::class, 'index'])
@@ -357,7 +357,7 @@ Route::prefix('project-dispatches')->name('project-dispatches.')->middleware(['a
 
 // ==================== إذونات صرف المشاريع المجمعة (Project Multi Dispatches) ====================
 
-Route::prefix('project-multi-dispatches')->name('project-multi-dispatches.')->middleware(['auth', 'permission:أذن صرف خامات'])->group(function () {
+Route::prefix('project-multi-dispatches')->name('project-multi-dispatches.')->middleware(['auth', 'permission:project_dispatches.view'])->group(function () {
 
     // عرض قائمة إذونات الصرف المجمعة (مشترك مع النظام العادي)
     Route::get('/', [ProjectMultiDispatchController::class, 'index'])
@@ -391,7 +391,7 @@ Route::prefix('project-multi-dispatches')->name('project-multi-dispatches.')->mi
 
 
 // في web.php
-Route::middleware('permission:مرتجع صرف خامات')->group(function () {
+Route::middleware('permission:dispatch_returns.view')->group(function () {
 Route::get('/project-dispatch-returns/create-direct-simple', [ProjectDispatchReturnController::class, 'createDirectSimple'])
     ->name('project-dispatch-returns.create-direct-simple');
 
@@ -420,7 +420,7 @@ Route::prefix('project-dispatch-returns')->name('project-dispatch-returns.')->gr
 
 
 // عروض الموردين
-Route::middleware('permission:عروض الأسعار')->prefix('quotations/{quotation}')->group(function () {
+Route::middleware('permission:quotations.view')->prefix('quotations/{quotation}')->group(function () {
     // صفحة واحدة لإدخال جميع العروض
     Route::get('/supplier-offers', [SupplierQuotationController::class, 'index'])
         ->name('supplier-quotations.index');
@@ -444,7 +444,7 @@ Route::middleware('permission:عروض الأسعار')->prefix('quotations/{quo
 
 // تقرير المقارنات
 Route::get('/supplier-quotations/comparisons-report', [SupplierQuotationController::class, 'comparisonsReport'])
-    ->middleware('permission:تقرير مقارنة العروض')
+    ->middleware('permission:quotations.view')
     ->name('supplier-quotations.comparisons-report');
     
 /*
@@ -452,7 +452,7 @@ Route::get('/supplier-quotations/comparisons-report', [SupplierQuotationControll
     | تحويل توزيعات الأصناف
     |-----------------------
     */
-Route::prefix('project-unit-transfers')->middleware('permission:تحويل بين الوحدات')->group(function () {
+Route::prefix('project-unit-transfers')->middleware('permission:unit_transfers.view')->group(function () {
     Route::get('/', [ProjectUnitTransferController::class, 'index'])->name('project-unit-transfers.index');
     Route::get('/create', [ProjectUnitTransferController::class, 'create'])->name('project-unit-transfers.create');
     Route::post('/', [ProjectUnitTransferController::class, 'store'])->name('project-unit-transfers.store');
@@ -473,7 +473,7 @@ Route::get('/warehouse-transfers/print-categories', [ProjectUnitTransferControll
 
 // تقارير مخزون المشاريع
 // تقارير مخزون المشاريع
-Route::prefix('project-stocks-reports')->name('project-stocks-reports.')->middleware('permission:التقرير الشامل|حركة صنف|توزيعات المخزون|تقرير توزيعات الأصناف')->group(function () {
+Route::prefix('project-stocks-reports')->name('project-stocks-reports.')->middleware('permission:project_stock_reports.view')->group(function () {
     Route::get('/', [ProjectReportController::class, 'index'])->name('index');
     Route::get('/distributions/{productId}', [ProjectReportController::class, 'getProductDistributions'])->name('distributions');
 
@@ -496,21 +496,21 @@ Route::get('products-by-project', [ProjectReportController::class, 'getProductsB
 
     // ===== النظام الثاني: تقرير مخزون الوحدة =====
     Route::get('/unit-stocks', [ProjectReportController::class, 'unitIndex'])->name('unit-stocks')
-        ->middleware('permission:توزيعات المخزون');
+        ->middleware('permission:project_stock_reports.view');
     Route::get('/unit-products/{unitId}', [ProjectReportController::class, 'getUnitProducts'])->name('unit-products');
     Route::get('/units/list', [ProjectReportController::class, 'getUnitsList'])->name('units.list');
     Route::get('reports/product-movement', [ProjectReportController::class, 'productMovement'])->name('product-movement')
-        ->middleware('permission:حركة صنف');
+        ->middleware('permission:project_stock_reports.view');
     
     
          // 🔴 التقرير المصفوفي الجديد
     Route::get('/matrix', [ProjectReportController::class, 'comprehensiveMatrix'])
         ->name('matrix')
-        ->middleware('permission:التقرير الشامل');
+        ->middleware('permission:project_stock_reports.view');
     
     Route::get('/matrix/data', [ProjectReportController::class, 'getMatrixData'])
         ->name('matrix.data')
-        ->middleware('permission:التقرير الشامل');
+        ->middleware('permission:project_stock_reports.view');
     
     // رابط لجلب الوحدات حسب المخزن
     Route::get('/units-by-category', [ProjectReportController::class, 'getUnitsByCategory'])
@@ -521,7 +521,7 @@ Route::get('products-by-project', [ProjectReportController::class, 'getProductsB
 // ============================================
 // 🔴 تقارير مقارنة المخازن مع الوحدات - التقرير الجديد
 // ============================================
-Route::prefix('reports/project-stocks/compare')->name('project-stocks-reports.compare.')->middleware('permission:مقارنة أرصدة المخازن مع الوحدات')->group(function () {
+Route::prefix('reports/project-stocks/compare')->name('project-stocks-reports.compare.')->middleware('permission:project_stock_reports.view')->group(function () {
     // 1. صفحة عرض التقرير الرئيسية
     Route::get('/', [ProjectReportController::class, 'compareStocks'])
         ->name('stocks');
@@ -547,11 +547,11 @@ Route::get('/compare-stocks', function () {
 })->name('compare.stocks.quick');
 // في web.php، أضف:
 Route::get('/simple-net-transfers', [ProjectReportController::class, 'simpleNetTransfers'])
-    ->middleware('permission:التحويلات النشطة')
+    ->middleware('permission:project_stock_reports.view')
     ->name('reports.simple-net-transfers');
 
 Route::get('/get-simple-net-transfers', [ProjectReportController::class, 'getSimpleNetTransfers'])
-    ->middleware('permission:التحويلات النشطة')
+    ->middleware('permission:project_stock_reports.view')
     ->name('reports.get-simple-net-transfers');
     
     
@@ -582,7 +582,7 @@ Route::get('/products/list', function() {
     */
 
     Route::get('/get/project/units/{warehouse_id}', [ProjectDispatchController::class, 'getWarehouseUnits'])->name('get.project.units')
-        ->middleware('permission:أذن صرف خامات|مرتجع صرف خامات|إدارة طلب المواد|تحويل بين الوحدات|إضافة العهد');
+        ->middleware('permission:project_dispatches.view');
 
    /*
 |--------------------------------------------------------------------------
@@ -590,10 +590,10 @@ Route::get('/products/list', function() {
 |--------------------------------------------------------------------------
 */
     Route::get('/warehouse_transfers/categories-data', [WarehouseTransferController::class, 'getCategoriesData'])->name('warehouse_transfers.categories_data')
-        ->middleware('permission:التحويل بين المخازن|تنبيهات التحويلات');
+        ->middleware('permission:warehouse_transfers.view');
 
 
-Route::middleware('permission:التحويل بين المخازن|تنبيهات التحويلات')->group(function () {
+Route::middleware('permission:warehouse_transfers.view')->group(function () {
 // الروت الأساسية
 Route::resource('warehouse_transfers', WarehouseTransferController::class);
 // صفحة قائمة التحويلات
@@ -681,13 +681,13 @@ Route::get('/warehouse-transfers/details-data', [WarehouseTransferController::cl
 // ============================================
 
 Route::get('/custodies/statement', [CustodyController::class, 'statementPage'])
-    ->middleware('permission:كشف حساب العهد')
+    ->middleware('permission:custody_statement.view')
     ->name('custodies.statement_page');
 Route::get('/custodies/holders-report', [CustodyController::class, 'holdersReport'])
-    ->middleware('permission:تقرير حاملي العهد')
+    ->middleware('permission:custody_holders.view')
     ->name('custodies.holders_report');
 
-Route::middleware('permission:إضافة العهد')->group(function () {
+Route::middleware('permission:custodies.view')->group(function () {
     Route::get('/custodies/get-products-by-warehouse', [CustodyController::class, 'getProductsByWarehouse'])
         ->name('custodies.get_products_by_warehouse');
     Route::get('/custodies/get-units/{warehouseId}', [CustodyController::class, 'getUnitsByWarehouse'])
@@ -703,7 +703,7 @@ Route::get('/impersonation', [ImpersonationController::class, 'index'])->name('i
 Route::post('/impersonation/stop', [ImpersonationController::class, 'stop'])->name('impersonation.stop');
 Route::post('/impersonation/{user}', [ImpersonationController::class, 'start'])->name('impersonation.start');
 
-Route::middleware('permission:إدارة السقالات')->group(function () {
+Route::middleware('permission:scaffolds.view')->group(function () {
     Route::get('/scaffolds', [ScaffoldController::class, 'index'])->name('scaffolds.index');
     Route::post('/scaffolds', [ScaffoldController::class, 'store'])->name('scaffolds.store');
     Route::put('/scaffolds/{id}', [ScaffoldController::class, 'update'])->name('scaffolds.update');
@@ -721,7 +721,7 @@ Route::middleware('permission:إدارة السقالات')->group(function () {
     Route::get('/scaffolds/{id}/movements', [ScaffoldController::class, 'movements'])->name('scaffolds.movements');
 });
 
-Route::middleware('permission:استرجاع العهد')->group(function () {
+Route::middleware('permission:custody_movements.view')->group(function () {
     Route::get('/custody-movements', [CustodyMovementController::class, 'index'])->name('custody_returns.index');
     Route::get('/custody-movements/create', [CustodyMovementController::class, 'create'])->name('custody_returns.create');
     Route::post('/custody-movements', [CustodyMovementController::class, 'store'])->name('custody_returns.store');
@@ -740,7 +740,7 @@ Route::middleware('permission:استرجاع العهد')->group(function () {
   
 
     
-        Route::middleware('permission:منظومة')->group(function () {
+        Route::middleware('permission:project_requirements.view')->group(function () {
         Route::get('project_requirements/get-project-units/{warehouse_id}', [ProjectRequirementsController::class, 'getProjectUnits'])->name('project_requirements.getProjectUnits');
         Route::get('project_requirements/get-products-by-category/{category_id}', [ProjectRequirementsController::class, 'getProductsByCategory'])->name('project_requirements.getProductsByCategory');
         Route::get('project_requirements/get-requirements-by-category/{warehouse_id}/{project_unit_id?}/{category_id?}', [ProjectRequirementsController::class, 'getRequirementsByCategory'])->name('project_requirements.getRequirementsByCategory');
@@ -756,7 +756,7 @@ Route::middleware('permission:استرجاع العهد')->group(function () {
 
 
 // إزالة الروت القديم للنوع (داخلي/خارجي)
-Route::middleware('permission:إدارة طلب المواد')->group(function () {
+Route::middleware('permission:purchase_requests.view')->group(function () {
 Route::get('/purchase-requests/create/{type}', [PurchaseRequestController::class, 'create']);
 
 // إضافة الروت الجديد بدون نوع
@@ -796,7 +796,7 @@ Route::get('purchase-requests/{id}/export-excel', [PurchaseRequestController::cl
 
 // طلبات التحويل بين النخازن
 
-Route::prefix('transfer-requests')->name('transfer-requests.')->middleware('permission:طلبات التحويل')->group(function () {
+Route::prefix('transfer-requests')->name('transfer-requests.')->middleware('permission:transfer_requests.view')->group(function () {
     
     // AJAX
     Route::get('/get-stock', [TransferRequestController::class, 'getStock'])->name('get-stock');
@@ -815,18 +815,18 @@ Route::prefix('transfer-requests')->name('transfer-requests.')->middleware('perm
 
     // تقرير عام الحركة المخزنية
     Route::get('/stock-movements-report', [StockMovementReportController::class, 'index'])->name('stock_movements_report.index')
-        ->middleware('permission:تقرير عام');
+        ->middleware('permission:purchase_dispatch_report.view');
 
 
 
 // Routes for Goods Receipts
     Route::prefix('goods-receipts')->name('goods-receipts.')->group(function () {
-        Route::middleware('permission:إضافة أذن إستلام خامات')->group(function () {
+        Route::middleware('permission:goods_receipts.create')->group(function () {
             Route::get('/', [GoodsReceiptController::class, 'index'])->name('index');
             Route::get('/create/{order}', [GoodsReceiptController::class, 'create'])->name('create');
             Route::post('/store/{order}', [GoodsReceiptController::class, 'store'])->name('store');
         });
-        Route::middleware('permission:قائمة أذون الإستلام|إضافة أذن إستلام خامات')->group(function () {
+        Route::middleware('permission:goods_receipts.view')->group(function () {
             Route::get('/list', [GoodsReceiptController::class, 'list'])->name('list');
             Route::get('/track/{order}', [PurchaseOrderController::class, 'trackReceipt'])->name('track');
             Route::get('/{id}/print', [GoodsReceiptController::class, 'print'])->name('print');
@@ -839,19 +839,19 @@ Route::prefix('transfer-requests')->name('transfer-requests.')->middleware('perm
 // تقارير الاستلامات (خارج المجموعة لتجنب التعارض)
 Route::prefix('goods-receipts/reports')->name('goods_receipts.reports.')->group(function () {
     Route::get('/order-receipt-mix', [GoodsReceiptController::class, 'reportByOrderAndReceipt'])->name('order-receipt-mix')
-        ->middleware('permission:تقرير التوريدات العام');
+        ->middleware('permission:receipt_reports.view');
     Route::get('/by-warehouse', [GoodsReceiptController::class, 'reportByWarehouse'])->name('by-warehouse')
-        ->middleware('permission:تقرير الاستلام بالمخزن');
+        ->middleware('permission:receipt_reports.view');
     Route::get('/by-warehouse/print', [GoodsReceiptController::class, 'printReportByWarehouse'])->name('by-warehouse.print')
-        ->middleware('permission:تقرير الاستلام بالمخزن');
+        ->middleware('permission:receipt_reports.view');
     Route::get('/by-product', [GoodsReceiptController::class, 'reportByProduct'])->name('by-product')
-        ->middleware('permission:تقرير الاستلام بالصنف');
+        ->middleware('permission:receipt_reports.view');
     Route::get('/by-product/print', [GoodsReceiptController::class, 'printReportByProduct'])->name('by-product.print')
-        ->middleware('permission:تقرير الاستلام بالصنف');
+        ->middleware('permission:receipt_reports.view');
 });
 
 // ⚠️ Routes مؤقتة - سيتم حذفها بعد الانتهاء
-Route::prefix('temp')->middleware('permission:مدير المخزن')->group(function () {
+Route::prefix('temp')->middleware('permission:stock_movements.update')->group(function () {
     Route::get('/balance-migration', [BalanceMigrationController::class, 'index'])
         ->name('temp.balance.index');
     
@@ -868,7 +868,7 @@ Route::prefix('temp')->middleware('permission:مدير المخزن')->group(fun
 
 
 // Purchase Orders Routes
-Route::prefix('purchase-orders')->name('purchase_orders.')->middleware('permission:إدارة التوريدات')->group(function () {
+Route::prefix('purchase-orders')->name('purchase_orders.')->middleware('permission:purchase_orders.view')->group(function () {
     
     // Main routes
     Route::get('/', [PurchaseOrderController::class, 'index'])->name('index');
@@ -893,38 +893,38 @@ Route::prefix('purchase-orders')->name('purchase_orders.')->middleware('permissi
 });
 Route::get('/exchange-rate/{fromCurrency}/{toCurrency}', 
     [PurchaseOrderController::class, 'getExchangeRate'])
-    ->middleware('permission:إدارة التوريدات|عروض الأسعار')
+    ->middleware('permission:purchase_orders.view')
     ->name('exchange-rate.get');
     
         // متابعة استلام أمر توريد
 Route::get('/purchase-orders/{id}/track-receipt', [PurchaseOrderController::class, 'trackReceipt'])
-    ->middleware('permission:إدارة التوريدات|إضافة أذن إستلام خامات|قائمة أذون الإستلام')
+    ->middleware('permission:purchase_orders.view')
     ->name('purchase_orders.track_receipt');
     
        Route::get('/purchase-orders/{id}/edit', [PurchaseOrderController::class, 'edit'])
-        ->middleware('permission:إدارة التوريدات')
+        ->middleware('permission:purchase_orders.view')
         ->name('purchase_orders.edit');
     
     Route::put('/purchase-orders/{id}', [PurchaseOrderController::class, 'update'])
-        ->middleware('permission:إدارة التوريدات')
+        ->middleware('permission:purchase_orders.view')
         ->name('purchase_orders.update');
         
         // ضمن مجموعة routes المحمية بالمصادقة (Route::middleware('auth'))
 Route::delete('purchase_orders/{purchase_order}', [PurchaseOrderController::class, 'destroy'])
-    ->middleware('permission:إدارة التوريدات')
+    ->middleware('permission:purchase_orders.view')
     ->name('purchase_orders.destroy');
     
     
 
 // إضافة Route جديدة لجلب أسعار المورد لأمر التوريد
 Route::post('/purchase-orders/get-supplier-prices', [PurchaseOrderController::class, 'getSupplierPricesForOrder'])
-    ->middleware('permission:إدارة التوريدات')
+    ->middleware('permission:purchase_orders.view')
     ->name('purchase_orders.get_supplier_prices');
         
         
         
 // Quotations Routes
-Route::middleware('permission:عروض الأسعار')->group(function () {
+Route::middleware('permission:quotations.view')->group(function () {
 Route::resource('quotations', QuotationController::class);
 Route::get('quotations/{id}/print', [QuotationController::class, 'print'])->name('quotations.print');
 Route::post('quotations/{id}/mark-sent', [QuotationController::class, 'markAsSent'])->name('quotations.mark-sent');
@@ -937,7 +937,7 @@ Route::delete('quotations/{quotation}', [QuotationController::class, 'destroy'])
 });
 
 
-Route::middleware(['auth', 'permission:تقرير بالحركات المخزنية'])->group(function () {
+Route::middleware(['auth', 'permission:movements_report.view'])->group(function () {
     Route::get('/stock-movements-report-print',
         [StockMovementPrintController::class, 'index'])
         ->name('stock_movements_report_print.index');

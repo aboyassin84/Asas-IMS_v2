@@ -188,7 +188,7 @@
                                     <!--</td>-->
                                     <td class="text-center">
                                         <div class="action-buttons">
-                                            @can('إضافة')
+                                            @can('goods_receipts.create')
                                                 @if($remainingCount > 0)
                                                     <a href="{{ route('goods-receipts.create', $order->id) }}" 
                                                        class="btn btn-sm btn-success px-1" title="بدء الاستلام">

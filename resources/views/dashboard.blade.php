@@ -1273,7 +1273,7 @@
 <!-- ============================================= -->
 <!-- عرض للمستخدمين العاديين (غير مدير المخزن) -->
 <!-- ============================================= -->
-@if(!auth()->user()->can('مدير المخزن'))
+@if(!auth()->user()->can('product_stocks.view'))
 <div class="welcome-page">
     <div class="welcome-card animated-element visible">
         

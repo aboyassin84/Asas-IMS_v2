@@ -582,7 +582,7 @@
             </div>
         </div>
         @endif
-        @can('تعديل')
+        @can('purchase_orders.update')
                   <!-- في قسم الإجراءات داخل الحلقة -->
             @if(in_array($order->status, ['pending', 'approved', 'partially_received']))
                 <a href="{{ route('purchase_orders.edit', $order->id) }}" 
@@ -593,7 +593,7 @@
 
         @endcan
         
-       @can('مدير التوريدات')
+       @can('purchase_orders.update')
     @php
         $canDelete = in_array($order->status, ['pending', 'approved', 'partially_received']) 
                      && $order->goodsReceipts->count() == 0;

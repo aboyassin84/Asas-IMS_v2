@@ -256,13 +256,11 @@
         {{-- ===== رأس البطاقة ===== --}}
         <div class="card-header-custom d-flex align-items-center justify-content-between">
             <div>
-                @if((auth()->user()->can('التوريدات') && auth()->user()->can('منظومة')) || (!auth()->user()->can('التوريدات') && !auth()->user()->can('منظومة')))
-                    @can('إضافة')
+                    @can('purchase_requests.create')
                         <a href="{{ route('purchase_requests.create') }}" class="btn btn-new-request">
                             ➕ طلب جديد
                         </a>
                     @endcan
-                @endif
             </div>
 
             <div class="flex-grow-1 text-center">
@@ -396,13 +394,11 @@
                     <i class="fas fa-inbox"></i>
                     <h5>لا توجد طلبات مواد</h5>
                     <p>لم يتم العثور على أي طلبات مواد تطابق معايير البحث الحالية.</p>
-                    @if((auth()->user()->can('التوريدات') && auth()->user()->can('منظومة')) || (!auth()->user()->can('التوريدات') && !auth()->user()->can('منظومة')))
-                        @can('إضافة')
+                        @can('purchase_requests.create')
                             <a href="{{ route('purchase_requests.create') }}" class="btn btn-success">
                                 ➕ إنشاء أول طلب مواد
                             </a>
                         @endcan
-                    @endif
                 </div>
             @else
                 <div class="table-responsive">

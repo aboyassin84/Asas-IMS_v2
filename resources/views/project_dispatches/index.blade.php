@@ -8,7 +8,7 @@
         <div class="card-header bg-success text-white py-3 d-flex justify-content-between align-items-center">
             <h4 class="mb-0"><i class="fas fa-truck me-2"></i> إذونات صرف المشاريع</h4>
             <div class="btn-group">
-                @can('إضافة')
+                @can('project_dispatches.create')
                     <a href="{{ route('project-dispatches.create') }}" class="btn btn-light btn-sm me-2">
                         <i class="fas fa-plus me-1"></i> إذن صرف عادي
                     </a>

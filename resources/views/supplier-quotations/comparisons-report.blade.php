@@ -296,7 +296,7 @@
                                                    title="عرض المقارنة">
                                                     <i class="fas fa-eye"></i>
                                                 </a>
-                                                @can('إضافة')
+                                                @can('quotations.create')
                                                         <a href="{{ route('supplier-quotations.index', $quotation->id) }}" 
                                                            class="btn btn-warning"
                                                            title="تعديل العروض"
@@ -309,7 +309,7 @@
                                                    title="عرض التفاصيل">
                                                     <i class="fas fa-info-circle"></i>
                                                 </a>
-                                                @can('إضافة')
+                                                @can('quotations.create')
                                                         @if($quotation->isComparisonOpen())
                                                             <a href="{{ route('purchase_orders.create') }}?quotation_id={{ $quotation->id }}" 
                                                                class="btn btn-success"

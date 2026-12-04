@@ -5,9 +5,9 @@
 @section('content')
     <div class="invoice-container no-print" style="text-align: end; margin-bottom:20px;">
         <button onclick="window.print()" class="btn btn-primary">طباعة</button>
-         @cannot('مدير المخزن')
+         @cannot('goods_receipts.update')
         <a href="{{ route('goods-receipts.list') }}" class="btn btn-outline-secondary">رجوع</a>
-        @endcannot>
+        @endcannot
     </div>
 
     <div class="invoice">
@@ -97,7 +97,7 @@
                     <th class="text-center">الوحدة</th>
                     <th class="text-center">المطلوب</th>
                     <th class="text-center">المستلم</th>
-                    @can('سعر التكلفة')
+                    @can('عرض التكلفة')
                     <th class="text-center">سعر الوحدة</th>
                     <th class="text-center">الإجمالي</th>
                     @endcan
@@ -144,7 +144,7 @@
                             <td>{{ number_format($item->quantity_ordered, 3) }}</td>
                             <td>{{ number_format($item->quantity_received, 3) }}</td>
                             
-                            @can('سعر التكلفة')
+                            @can('عرض التكلفة')
                             <td class="text-center" style="white-space: nowrap;">
                                 <div style="display: inline-block; text-align: left;">
                                     <div style="font-weight: bold;">
@@ -176,7 +176,7 @@
                         <!-- تفاصيل إضافية -->
                         @if($item->batch_number || $item->storage_location || $item->expiry_date || $item->notes || $isForeignCurrency)
                             @php
-                                $hasCostPermission = auth()->user()->can('سعر التكلفة');
+                                $hasCostPermission = auth()->user()->can('عرض التكلفة');
                             @endphp
                             <tr class="item-details">
                                 <td colspan="{{ $hasCostPermission ? '8' : '6' }}" 
@@ -213,7 +213,7 @@
                 <!-- إذا لم توجد أصناف مستلمة -->
                 @if($totalReceivedItems == 0)
                     @php
-                        $hasCostPermission = auth()->user()->can('سعر التكلفة');
+                        $hasCostPermission = auth()->user()->can('عرض التكلفة');
                     @endphp
                     <tr>
                         <td colspan="{{ $hasCostPermission ? '8' : '6' }}" class="text-center py-4 text-muted">
@@ -224,7 +224,7 @@
                 @endif
             </tbody>
             
-            @can('سعر التكلفة')
+            @can('عرض التكلفة')
             <tfoot>
                 @if($totalReceivedItems > 0)
                     <!-- الإجماليات -->

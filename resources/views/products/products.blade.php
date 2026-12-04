@@ -55,12 +55,12 @@
                     
                     <div class="col-md-4">
                         <div class="d-flex gap-2">
-                            @can('إضافة صنف')
+                            @can('products.create')
                             <button class="btn btn-primary flex-grow-1" data-bs-toggle="modal" data-bs-target="#addProductModal">
                                 ➕ إضافة صنف جديد
                             </button>
                             @endcan
-                            @can('مدير المخزن')
+                            @can('products.view')
                             <a href="{{ route('products.history.index') }}" class="btn btn-info flex-grow-1">
                                 📜 سجل التغييرات
                             </a>
@@ -118,7 +118,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @can('إضافة صنف')
+                                    @can('products.update')
                                     <button class="btn btn-warning btn-sm edit-btn"
                                         style="font-size: 0.75rem; padding: 0.35rem 0.6rem; margin: 2px;"
                                         data-product-id="{{ $product->id }}"

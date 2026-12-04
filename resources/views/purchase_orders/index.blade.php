@@ -5,7 +5,7 @@
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h4 class="mb-0">📦 أوامر التوريد</h4>
-            @can('إضافة')
+            @can('purchase_orders.create')
             <a href="{{ route('purchase_orders.create') }}" class="btn btn-light">
                 ➕ إنشاء أمر توريد جديد
             </a>

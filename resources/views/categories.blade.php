@@ -56,7 +56,7 @@
                         </div>
                     </div>
 
-                    @can('إضافة')
+                    @can('categories.create')
                         <!-- زر إضافة فئة جديدة -->
                         <button class="btn btn-primary mb-3 w-100" data-bs-toggle="modal" data-bs-target="#addCategoryModal">
                             ➕ إضافة فئة جديدة
@@ -115,7 +115,7 @@
                                             @endif
                                         </td>
                                         <td>
-                                            @can('تعديل')
+                                            @can('categories.update')
                                                 <button class="btn btn-warning btn-sm"
                                                         style="font-size: 0.75rem; padding: 0.35rem 0.6rem;"
                                                         data-bs-toggle="modal"
@@ -206,7 +206,7 @@
                             <small>سيتم إنشاء باركود تلقائي لكل صنف يتم إضافته لهذه الفئة</small>
                         </div>
                         <div class="d-flex justify-content-between">
-                            @can('إضافة')
+                            @can('categories.create')
                                 <button type="submit" class="btn btn-primary w-50" id="submitCategory">
                                     ✅ إضافة
                                 </button>

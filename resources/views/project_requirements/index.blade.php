@@ -34,7 +34,7 @@
                                     $user = auth()->user();
                                 @endphp
 
-                                @if ($user->can('منظومة') || $user->can('مدير المشروع'))
+                                @if ($user->can('project_requirements.create'))
                                 <div class="col-md-4 text-end">
                                     <a href="{{ route('project_requirements.create') }}" class="btn btn-primary mt-4">➕ إضافة
                                         متطلب جديد</a>

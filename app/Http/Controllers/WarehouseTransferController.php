@@ -111,7 +111,7 @@ public function index(Request $request)
 
     $grandTotal = $transfers->sum('total_value');
     $canShowCost = auth()->user()->can('عرض التكلفة');
-    $canEdit = auth()->user()->can('تعديل');
+    $canEdit = auth()->user()->can('warehouse_transfers.update');
     $transferRows = [];
     foreach ($transfers as $index => $transfer) {
         $transferRows[] = $this->formatIndexRow($index + 1, $transfer, $canShowCost, $canEdit);

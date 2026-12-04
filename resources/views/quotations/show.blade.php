@@ -401,7 +401,7 @@
                class="btn btn-info">
                 📊 عرض المقارنة
             </a>
-@can('مدير التوريدات')
+@can('quotations.update')
     @php
         // ✅ التحقق من وجود أوامر توريد واستلامات
         $hasOrders = $quotation->purchaseOrders()->exists();

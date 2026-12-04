@@ -13,7 +13,7 @@
         <div class="c-hero-actions">
             <a href="{{ route('custodies.print', $custody) }}" class="btn btn-ghost">طباعة الإقرار</a>
             @if($custody->status !== 'closed')
-                @can('استرجاع العهد')
+                @can('custody_movements.create')
                     <a href="{{ route('custody_returns.create', ['holder_id' => $custody->custody_holder_id]) }}" class="btn btn-light">حركة على العهدة</a>
                 @endcan
             @endif

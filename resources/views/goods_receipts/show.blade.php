@@ -7,7 +7,7 @@
     $originalCurrency = $receipt->purchaseOrder->original_currency ?? 'LYD';
     $exchangeRate = $receipt->purchaseOrder->exchange_rate ?? 1.0;
     $hasForeignCurrency = $originalCurrency !== 'LYD';
-    $hasCostPermission = auth()->user()->can('سعر التكلفة');
+    $hasCostPermission = auth()->user()->can('عرض التكلفة');
     $tableColspan = $hasCostPermission ? 10 : 8;
 
     $additionalCosts = $receipt->additionalCosts ?? collect();
@@ -26,7 +26,7 @@
         <a href="{{ route('goods-receipts.export.excel', $receipt->id) }}" class="btn btn-success">
             <i class="fas fa-file-excel"></i> تصدير إلى Excel
         </a>
-        @can('مدير المخزن')
+        @can('goods_receipts.update')
         <button type="button" class="btn btn-danger" onclick="confirmDelete({{ $receipt->id }})">
             <i class="fas fa-trash-alt me-1"></i> حذف الإذن
         </button>
@@ -138,7 +138,7 @@
                     <th>المستلم</th>
                     <th>التوزيع</th>
                     <th>ملاحظات</th>
-                    @can('سعر التكلفة')
+                    @can('عرض التكلفة')
                     <th>سعر الوحدة (LYD)</th>
                     <th>الإجمالي (LYD)</th>
                     @endcan
@@ -223,7 +223,7 @@
                             @endif
                         </td>
                         <td>{{ $item['notes'] ?? '—' }}</td>
-                        @can('سعر التكلفة')
+                        @can('عرض التكلفة')
                         <td>{{ number_format($item['unit_price_lyd'], 3) }}</td>
                         <td>{{ number_format($item['total_price_lyd'], 3) }}</td>
                         @endcan
@@ -263,7 +263,7 @@
                     <td style="font-weight: bold; color: #e74c3c;">{{ number_format($totalReceivedQty, 3) }}</td>
                     <td colspan="{{ $hasCostPermission ? 4 : 2 }}"></td>
                 </tr>
-                @can('سعر التكلفة')
+                @can('عرض التكلفة')
                 <tr class="table-total">
                     <td colspan="8" style="text-align: right; padding: 8px; font-weight: bold;">إجمالي الأصناف:</td>
                     <td colspan="2" style="font-weight: bold;">{{ number_format($totalAmountLYD, 3) }} LYD</td>

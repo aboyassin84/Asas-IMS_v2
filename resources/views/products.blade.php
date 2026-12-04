@@ -56,7 +56,7 @@
     
     <div class="col-md-4">
         <div class="d-flex gap-2">
-            @can('مدير المخزن')
+            @can('products.view')
             <button class="btn btn-primary flex-grow-1" data-bs-toggle="modal" data-bs-target="#addProductModal">
                 ➕ إضافة صنف جديد
             </button>
@@ -120,7 +120,7 @@
                                     @endif
                                 </td>
                                 <td>
-                                    @can('تعديل')
+                                    @can('products.update')
                                     <button class="btn btn-warning btn-sm edit-btn"
                                         style="font-size: 0.75rem; padding: 0.35rem 0.6rem; margin: 2px;"
                                         data-product-id="{{ $product->id }}"

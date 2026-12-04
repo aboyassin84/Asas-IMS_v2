@@ -81,7 +81,7 @@
                         <button type="button" class="btn btn-primary" id="addProduct">➕ إضافة صنف</button>
 
                         <div class="mt-3">
-                            @can('إضافة')
+                            @can('project_requirements.create')
                                 <button type="submit" class="btn btn-success">✅ حفظ</button>
                             @endcan
                             <a href="{{ route('project_requirements.index') }}" class="btn btn-secondary">⬅️ العودة</a>

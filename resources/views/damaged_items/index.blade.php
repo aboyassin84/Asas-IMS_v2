@@ -12,7 +12,7 @@
                 @include('partials.alerts')
 
                 <div class="mb-3">
-                    @can('أضافة')
+                    @can('damaged_items.create')
                         <a href="{{ route('damaged_items.create') }}" class="btn btn-success">➕ إضافة تلفيات جديدة</a>
                     @endcan
                     <a href="{{ route('damaged_items.report') }}" class="btn btn-primary">📊 تقرير التلفيات</a>
@@ -43,12 +43,12 @@
                                     <td>{{ $item->damage_date }}</td>
                                     <td>{{ number_format($item->total_cost, 2) }}</td>
                                     <td>
-                                        @can('تعديل')
+                                        @can('damaged_items.update')
                                             <a href="{{ route('damaged_items.edit', $item->id) }}"
                                                 class="btn btn-warning btn-sm"
                                                 style="font-size: 0.75rem; padding: 0.4rem 0.6rem;">✏️ تعديل</a>
                                         @endcan
-                                        @can('حذف')
+                                        @can('damaged_items.update')
                                             <form action="{{ route('damaged_items.destroy', $item->id) }}" method="POST"
                                                 style="display:inline;">
                                                 @csrf

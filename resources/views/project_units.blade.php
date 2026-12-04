@@ -35,7 +35,7 @@
                             </form>
                         </div>
                         <div class="col-md-4 text-end">
-                            @can('منظومة')
+                            @can('project_units.create')
                                 <button class="btn btn-success w-100" data-bs-toggle="modal" data-bs-target="#addProjectUnitModal">
                                     <i class="fas fa-plus-circle me-2"></i>إضافة وحدة جديدة
                                 </button>
@@ -117,14 +117,14 @@
                                                                     <td>{{ $projectUnit->description ?? '—' }}</td>
                                                                     <td>
                                                                         <div class="btn-group btn-group-sm" role="group">
-                                                                            @can('منظومة')
+                                                                            @can('project_units.update')
                                                                                 <button class="btn btn-warning" 
                                                                                     data-bs-toggle="modal"
                                                                                     data-bs-target="#editProjectUnitModal{{ $projectUnit->id }}">
                                                                                     <i class="fas fa-edit"></i>
                                                                                 </button>
                                                                             @endcan
-                                                                            @can('منظومة')
+                                                                            @can('project_units.update')
                                                                                 <form action="{{ route('project_units.destroy', $projectUnit->id) }}"
                                                                                     method="POST" class="d-inline">
                                                                                     @csrf
@@ -194,7 +194,7 @@
                                                 <div class="text-center py-4">
                                                     <i class="fas fa-box-open fa-2x text-muted mb-2 d-block"></i>
                                                     <p class="text-muted mb-0">لا توجد وحدات في هذا المخزن</p>
-                                                    @can('إضافة')
+                                                    @can('project_units.create')
                                                         <button class="btn btn-sm btn-outline-primary mt-2" 
                                                             data-bs-toggle="modal" 
                                                             data-bs-target="#addProjectUnitModal"

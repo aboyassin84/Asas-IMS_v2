@@ -41,7 +41,7 @@
 
                     <div class="text-end mt-3">
                         <a href="{{ route('stock_alerts') }}" class="btn btn-secondary me-2">العودة</a>
-                        @can('إضافة')
+                        @can('minimum_stock.update')
                         <button type="submit" class="btn btn-primary">حفظ التغييرات</button>
                         @endcan
                     </div>

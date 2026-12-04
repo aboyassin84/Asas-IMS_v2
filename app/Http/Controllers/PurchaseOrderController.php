@@ -53,7 +53,7 @@ private function getAllowedWarehouseIds()
     $user = auth()->user();
     
     // ✅ استخدام hasPermission (الدالة الموجودة في User model)
-    if ($user->hasPermission('جميع اوامر التوريد')) {
+    if (\App\Support\Permissions\PermissionRegistry::isSuperAdmin($user)) {
         return Warehouse::pluck('id')->toArray();
     }
     

@@ -5,7 +5,7 @@
     <div class="card shadow-sm">
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center py-3">
             <h4 class="mb-0">📋 عروض الأسعار</h4>
-            @can('إضافة')
+            @can('quotations.create')
                 <a href="{{ route('quotations.create') }}" class="btn btn-light btn-sm">
                     ➕ إنشاء عرض سعر جديد
                 </a>

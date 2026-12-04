@@ -13,7 +13,7 @@
                     </h4>
                     <small class="opacity-75">إدارة مرتجعات الأصناف المصروفة للمشاريع</small>
                 </div>
-                @can('إضافة')
+                @can('dispatch_returns.create')
                     <a href="{{ route('project-dispatch-returns.create') }}" class="btn btn-light btn-sm">
                         <i class="fas fa-plus me-1"></i> إنشاء مرتجع جديد
                     </a>

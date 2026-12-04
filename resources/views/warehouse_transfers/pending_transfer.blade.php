@@ -137,7 +137,7 @@
                                             $user = auth()->user();
                                         @endphp
 
-                                        @can('إضافة')
+                                        @can('warehouse_transfers.create')
                                             @if ($transfer->status == 'pending')
                                                 <button type="button" class="btn btn-sm btn-primary btn-action" 
                                                     data-bs-toggle="modal" data-bs-target="#dispatchModal{{ $transfer->id }}">

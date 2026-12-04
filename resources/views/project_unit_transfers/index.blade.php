@@ -8,7 +8,7 @@
         <div class="card-header bg-primary text-white d-flex justify-content-between align-items-center">
             <h4 class="mb-0"><i class="fas fa-exchange-alt me-2"></i> تحويلات بين وحدات المشروع</h4>
             <div class="d-flex gap-2">
-                @can('إضافة')
+                @can('unit_transfers.create')
                     <a href="{{ route('project-unit-transfers.create') }}" class="btn btn-light">
                         <i class="fas fa-plus me-1"></i> تحويل جديد
                     </a>

@@ -15,13 +15,10 @@
 
                     @include('partials.alerts')
 
-                    @can('إضافة')
-                        <!-- زر إضافة مخزن جديد -->
-                        @can('منظومة')
+                    @can('warehouses.create')
                             <button class="btn btn-primary mb-3 w-100" data-bs-toggle="modal" data-bs-target="#addWarehouseModal">
                                 ➕ إضافة مخزن جديد
                             </button>
-                        @endcan
                     @endcan
 
                     <div class="row mb-3">
@@ -30,7 +27,7 @@
                                 📋 إدارة وحدات المشروع
                             </a>
                         </div>
-                        @can('مدير المخزن')
+                        @can('users.view')
                             <div class="col-md-6">
                                 <a href="{{ route('user_warehouses.index') }}" class="btn btn-info w-100">
                                     📋 تحديد مستخدمين المخازن
@@ -57,14 +54,14 @@
                                         <td>{{ $warehouse->name }}</td>
                                         <td>{{ $warehouse->description }}</td>
                                         <td>
-                                            @can('تعديل')
+                                            @can('warehouses.update')
                                                 <button class="btn btn-warning btn-sm"
                                                     style="font-size: 0.75rem; padding: 0.35rem 0.6rem;" data-bs-toggle="modal"
                                                     data-bs-target="#editWarehouseModal{{ $warehouse->id }}">
                                                     ✏ تعديل
                                                 </button>
                                             @endcan
-                                            @can('حذف')
+                                            @can('warehouses.update')
                                                 <form action="{{ route('warehouses.destroy', $warehouse->id) }}" method="POST"
                                                     class="d-inline delete-category-form">
                                                     @csrf
@@ -142,7 +139,7 @@
                             <textarea name="description" class="form-control"></textarea>
                         </div>
                         <div class="d-flex justify-content-between">
-                            @can('إضافة')
+                            @can('warehouses.create')
                                 <button type="submit" class="btn btn-primary w-50">✅ إضافة</button>
                             @endcan
                             <button type="button" class="btn btn-secondary w-50" data-bs-dismiss="modal">❌

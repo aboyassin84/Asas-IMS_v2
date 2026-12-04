@@ -75,7 +75,7 @@
                                     $user = auth()->user();
                                 @endphp
 
-                                @if ($user->can('منظومة') || $user->can('مدير المشروع'))
+                                @if ($user->can('project_requirements.update'))
                         <button type="submit" class="btn btn-success">✅ حفظ التعديلات</button>
                         
                         @endif

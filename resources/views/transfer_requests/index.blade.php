@@ -9,7 +9,7 @@
             <h4 class="mb-0">📥 طلبات التحويل بين المخازن</h4>
         </div>
         <div class="card-body" id="container">
-           @can('إضافة')
+           @can('transfer_requests.create')
                 <a href="{{ route('transfer-requests.create') }}" class="btn btn-success mb-3">
                     <i class="fas fa-plus"></i> إنشاء طلب تحويل جديد
                 </a>

@@ -11,10 +11,10 @@
             <p>كل شخص، وما تبقى عليه، وما تأخر عن موعد الرجوع</p>
         </div>
         <div class="c-hero-actions">
-            @can('إضافة العهد')
+            @can('custodies.create')
                 <a href="{{ route('custodies.create') }}" class="btn btn-light">إصدار عهدة</a>
             @endcan
-            @can('استرجاع العهد')
+            @can('custody_movements.create')
                 <a href="{{ route('custody_returns.create') }}" class="btn btn-ghost">حركة جديدة</a>
             @endcan
         </div>
@@ -46,7 +46,7 @@
             <div class="c-panel">
                 <div class="c-panel-head">تسجيل شخص</div>
                 <div class="c-panel-body">
-                    @can('إضافة العهد')
+                    @can('custodies.create')
                         <form method="POST" action="{{ route('custodies.store_custody_holder') }}">
                             @csrf
                             <div class="mb-2">
@@ -75,7 +75,7 @@
                             <button class="btn btn-dark w-100">حفظ الشخص</button>
                         </form>
                     @else
-                        <div class="text-muted">تسجيل الأشخاص متاح لمن لديه صلاحية إضافة العهد.</div>
+                        <div class="text-muted">تسجيل الأشخاص متاح لمن لديه صلاحية إصدار العهد.</div>
                     @endcan
                 </div>
             </div>

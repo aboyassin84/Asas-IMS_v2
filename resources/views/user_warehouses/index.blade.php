@@ -42,7 +42,7 @@
                                             @endif
                                         </td>
                                         <td>
-                                            @can('تعديل')
+                                            @can('users.update')
                                                 <a href="{{ route('user_warehouses.edit', $user->id) }}"
                                                     class="btn btn-warning btn-sm"
                                                     style="font-size: 0.75rem; padding: 0.35rem 0.6rem;">

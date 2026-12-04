@@ -368,7 +368,7 @@ class ProjectMultiDispatchController extends Controller
             abort(403);
         }
 
-        $canDelete = auth()->user()->can('مدير المخزن') && !$this->hasRelatedReturns($dispatch);
+        $canDelete = auth()->user()->can('project_dispatches.update') && !$this->hasRelatedReturns($dispatch);
 
         return view('project_dispatches.multi.show', compact('dispatch', 'canDelete'));
     }
@@ -397,7 +397,7 @@ class ProjectMultiDispatchController extends Controller
      */
     public function destroy($id)
     {
-        if (!auth()->user()->can('مدير المخزن')) {
+        if (!auth()->user()->can('project_dispatches.update')) {
             abort(403, 'غير مصرح لك بحذف إذن الصرف.');
         }
 

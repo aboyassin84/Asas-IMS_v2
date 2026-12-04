@@ -11,7 +11,7 @@
 <i class="fas fa-exchange-alt me-2"></i>
 أذون تحويلات المخازن
 </h4>
-@can('إضافة')
+@can('warehouse_transfers.create')
 <a href="{{ route('warehouse_transfers.create') }}" class="btn btn-light btn-lg">
 <i class="fas fa-plus-circle me-2"></i>
 إصدار إذن تحويل

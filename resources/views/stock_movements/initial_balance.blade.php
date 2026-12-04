@@ -121,7 +121,7 @@
 
                         <div class="mt-4 d-flex flex-wrap justify-content-between align-items-center gap-3">
                             <div class="d-flex flex-wrap gap-3">
-                                @can('إضافة')
+                                @can('stock_movements.create')
                                     <button type="submit" class="btn btn-success btn" id="submitBtn" disabled style="border-radius: 10px; padding: 0.6rem 2.5rem; font-weight: 700; background: linear-gradient(135deg, #22c55e, #16a34a); border: none;">
                                         <i class="fas fa-save"></i> حفظ
                                     </button>

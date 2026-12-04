@@ -12,7 +12,7 @@
 
                         @include('partials.alerts')
 
-                        @can('إضافة')
+                        @can('composite_products.create')
                             <!-- زر إضافة منتج مجمع -->
                             <button class="btn btn-primary mb-3 w-100" data-bs-toggle="modal" data-bs-target="#addCompositeModal">
                                 ➕ إضافة منتج مجمع جديد
@@ -52,7 +52,7 @@
                                                 </ul>
                                             </td>
                                             <td>
-                                                @can('تعديل')
+                                                @can('composite_products.update')
                                                     <button class="btn btn-warning btn-sm edit-composite-btn"
                                                         data-bs-toggle="modal"
                                                         style="font-size: 0.75rem; padding: 0.35rem 0.6rem;"
@@ -139,7 +139,7 @@
                             </button>
 
                             <div class="d-flex justify-content-between">
-                                @can('إضافة')
+                                @can('composite_products.create')
                                     <button type="submit" class="btn btn-success w-50">💾 إضافة</button>
                                 @endcan
                                 <button type="button" class="btn btn-secondary w-50" data-bs-dismiss="modal">❌

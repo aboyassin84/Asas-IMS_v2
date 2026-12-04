@@ -562,7 +562,7 @@ body {
             <button onclick="printDocument()" class="btn btn-primary">
                 <i class="fas fa-print"></i> طباعة الطلب
             </button>
-            @can('مدير المخزن')
+            @can('purchase_requests.update')
                 @if($request->status === 'pending')
                 <a href="{{ route('purchase_requests.edit', $request->id) }}" class="btn btn-warning">
                     <i class="fas fa-edit"></i> تعديل الطلب
